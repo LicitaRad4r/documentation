@@ -1,2 +1,39 @@
 .section-subtitle { margin-top: 0; color: var(--md-default-fg-color--light); font-size: .85rem; }
 .md-typeset .mermaid { overflow-x: auto; text-align: center; }
+
+/* Cartões da equipe (index.md): 3 colunas no computador, 2 no celular */
+.md-typeset .equipe {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+@media (max-width: 700px) {
+  .md-typeset .equipe { grid-template-columns: repeat(2, 1fr); }
+}
+.md-typeset .membro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.2rem 1rem 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-default-bg-color);
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+}
+.md-typeset .membro:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .12);
+}
+.md-typeset .membro img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--md-primary-fg-color);
+}
+.md-typeset .membro p { margin: 0; }
+.md-typeset .membro-nome { margin-top: .8rem !important; font-weight: 700; font-size: .85rem; }
+.md-typeset .membro-gh { margin-top: .7rem; font-size: .68rem; }
