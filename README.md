@@ -1,62 +1,55 @@
-# LicitaRadar
+# LicitaRadar — Documentação
 
-Plataforma de inteligência de dados e triagem de editais públicos (PNCP) para PMEs, focada em segurança documental, gestão de certidões e ranqueamento de oportunidades governamentais.
+Plataforma de triagem de editais públicos do PNCP para pequenas e médias empresas: feed de oportunidades ranqueado pelo perfil da empresa, acompanhamento dos editais até o resultado e gestão das certidões.
 
-Projeto de Extensão da UnB (FCTE) - AI Lab Makers
-
+Projeto de extensão da UnB (FCTE), AI Lab Makers, ciclo B2B (04/10 a 05/12/2026).
 **Professores:** Nilton Correia e Fabrício Ataides
 
----
-
-## Stack Tecnológico
-
-| Camada              | Tecnologia                                                                 |
-| ------------------- | -------------------------------------------------------------------------- |
-| **Frontend**        | React + Vite + TypeScript + Tailwind CSS                                   |
-| **Backend**         | Node.js + TypeScript + Fastify + Zod                                       |
-| **QA e Testes**     | Vitest (unitários/contrato) + Playwright (E2E)                             |
-| **DevOps e Deploy** | GitHub Actions (CI) + Firebase Hosting (front) + Render (API, plano custo zero) |
-| **Auth e dados**    | Firebase Auth + Firestore (plano Spark / emuladores locais)                |
-
-> Até a Semana 4 o ambiente de desenvolvimento é **100% local** (Docker Compose + emuladores). Não use Cloud Run nem PostgreSQL para subir o projeto no dia a dia.
+| | Link |
+| --- | --- |
+| Site da documentação | https://licitarad4r.github.io/documentation/ |
+| Repositório de código | https://github.com/LicitaRad4r/LicitaRadar |
+| Produto no ar (front) | https://licitaradar-13047.web.app |
+| API no ar (saúde) | https://licitaradar-y2gp.onrender.com/healthz |
 
 ---
 
-## Rodando localmente
+## Equipe
 
-O guia completo e atualizado está no repositório de código:
-[`LicitaRad4r/LicitaRadar`](https://github.com/LicitaRad4r/LicitaRadar) (arquivo `README.md`).
+| Papel | Pessoa | GitHub |
+| --- | --- | --- |
+| Product Owner | Maria Júlia Sena | [@mariajulia-senaa](https://github.com/mariajulia-senaa) |
+| Tech Lead | Júlia Neiva Lima | [@lianeiv](https://github.com/lianeiv) |
+| Back-End | Luis Felipe | [@LuisFelipe311](https://github.com/LuisFelipe311) |
+| Front-End | João Paulo Nunes | [@jpnunes2210](https://github.com/jpnunes2210) |
+| QA | Kauan Tarchetti | [@kauantarchetti](https://github.com/kauantarchetti) |
+| DevOps | Giovanni Dornelas | [@GGdornelas](https://github.com/GGdornelas) |
 
-**Resumo:**
+## Stack
 
-1. Instale e **abra** o [Docker Desktop](https://www.docker.com/products/docker-desktop/).
-2. Não precisa instalar Node.js nem Firebase CLI na máquina para subir o app.
+| Camada | Tecnologia |
+| --- | --- |
+| Front-End | React 19 + Vite 8 + TypeScript + Tailwind CSS 4 (componentes shadcn/Base UI), TanStack Query, React Router, React Hook Form + Zod. Publicado no Firebase Hosting |
+| Back-End | Node.js 22 + TypeScript + Fastify 5 + Zod, Firebase Admin SDK. Publicado no Render (plano free) |
+| Contrato da API | OpenAPI 3.1 (`server/openapi.yaml`); o front gera os tipos com `openapi-typescript` e chama a API com `openapi-fetch` |
+| Auth e dados | Firebase Auth + Firestore (plano Spark) |
+| Testes | Vitest + Testing Library (unitário, componente, contrato), regras do Firestore no emulador, Playwright (E2E), k6 (carga local) |
+| Ambiente local | Docker Compose com os emuladores do Firebase; MSW para o modo de API simulada |
+| CI/CD | GitHub Actions: CI nos PRs, deploy só depois do CI verde na `main`, smoke test depois do deploy |
+| Monitoramento | UptimeRobot no `/readyz` |
 
-```bash
-git clone https://github.com/LicitaRad4r/LicitaRadar.git
-cd LicitaRadar
-docker compose up --build
-```
+---
 
-A primeira execução demora alguns minutos. Depois acesse:
+## O que tem neste repositório
 
-| Serviço     | URL                          |
-| ----------- | ---------------------------- |
-| Frontend    | http://localhost:5173        |
-| API         | http://localhost:3333/health |
-| Emulator UI | http://localhost:4000        |
+O conteúdo fica em `docs/` e vira o site pelo MkDocs Material. O menu do site é definido no `nav` do [`mkdocs.yml`](mkdocs.yml).
 
-**Não use** o fluxo antigo (`npm install` no `client`/`server` + Firebase CLI na máquina) para “só rodar”. Esse caminho é opcional e só para lint/testes fora do Docker.
-
-## Documentação (este repositório)
-
-Site: [GitHub Pages](https://licitarad4r.github.io/documentation/)
-
-Para editar/visualizar localmente:
-
-```bash
-pip install -r requirements.txt
-mkdocs serve
-```
-
-FinOps (prints de plano gratuito / sem faturamento): `docs/finops/`.
+| Pasta | Seção do site | O que tem |
+| --- | --- | --- |
+| `docs/requirements/produto/` | Produto | Visão, personas, escopo do MVP, jornadas, requisitos funcionais e não funcionais, regras de score e filtros |
+| `docs/architecture/` | Arquitetura | Arquitetura geral, ADRs, back-end, front-end, banco de dados, infraestrutura e logs de segurança |
+| `docs/architecture/finops/` | FinOps | Visão de custo zero e prints dos planos gratuitos (`evidencias/`) |
+| `docs/backlog/` | Backlog | Histórias de usuário, MoSCoW, revisões do backlog e roteiro da demo |
+| `docs/Testes/` | Qualidade e Testes | Estratégia, EP/BVA, matriz de rastreabilidade, relatórios por checkpoint e roteiros de teste |
+| `docs/gestao_metodologia/` | Gestão e Metodologia | Cronograma, histórico semanal das sprints, DoR, DoD, equipe e como rodar |
+| `docs/api/openapi.yaml` | — | Cópia do contrato da API. A versão que vale é a `server/openapi.yaml` do repositório de código |
