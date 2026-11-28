@@ -36,4 +36,15 @@
 }
 .md-typeset .membro p { margin: 0; }
 .md-typeset .membro-nome { margin-top: .8rem !important; font-weight: 700; font-size: .85rem; }
+.md-typeset .membro-papel {
+  margin-top: .35rem !important;
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
 .md-typeset .membro-gh { margin-top: .7rem; font-size: .68rem; }
