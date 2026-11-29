@@ -2,7 +2,7 @@
 
 **Tech Lead:** Júlia Neiva Lima  
 **Projeto:** LicitaRadar  
-**Versão:** 0.4 (14/11/2026)  
+**Versão:** 0.5 (29/11/2026)  
 
 ---
 
@@ -15,6 +15,8 @@
 | 0.3 | 05/11/2026 | Resposta ao feedback do tutor (Checkpoints 1 e 2). Incluídos os campos **Status** e **Data** em todos os ADRs; criada a seção "Decisões substituídas" nos ADRs afetados pelo Custo Zero (o que mudou deixa de ser reescrito sem rastro); registradas as divergências entre ADR e código (persistência, `/health` x `/healthz`, rota de ingestão, contratos OpenAPI); acrescentado o requisito dos 10 casos tabelados do score (ADR-0008); ampliadas as regras de CI e de proteção de branch (ADR-0009 e ADR-0010); criado o ADR-0012 (escopo do MVP), em estado **Proposto**. Marcadores `[cite: …]` removidos. |
 | 0.4 | 14/11/2026 | Fechamento das exceções do Custo Zero (issue [#68](https://github.com/LicitaRad4r/documentation/issues/68)). **Neon/PostgreSQL removidos como decisão vigente:** o ADR-0005 passa a Firestore-only (decisão de Júlia Neiva e Giovanni Dornelas, com o texto anterior preservado em "Decisões substituídas"), o ADR-0006 passa a **Substituído**, e os ADRs 0001, 0004, 0007, 0009 e 0010 foram ajustados. O ADR-0004 foi alinhado ao Plano Custo Zero (UptimeRobot no `/readyz` a cada 5 minutos e um único serviço Render). ADR-0007 conferido contra a rota e o workflow de ingestão. Criados os ADRs 0013 (UptimeRobot e logs do Render), 0014 (arquivos das certidões) e 0015 (voucher x Custo Zero e caminho de volta). Referências cruzadas com as issues #41, #54, #55 e #56. A aprovação do professor continua **pendente de registro**. |
 
+| 0.5 | 29/11/2026 | Checkpoint 4 (CP4). ADR-0014 decidido (Supabase Storage, Opção B). ADRs 0001, 0004, 0005, 0007, 0010, 0013 e 0015 passam de Proposto para Aceito (aprovação registrada pela PO). ADR-0005 atualizado com custo do recálculo de perfil. ADR-0007: pendência de disparo fechada (Opção B — rota protegida). ADR-0001 acrescenta Supabase Storage à lista de fornecedores. |
+
 ## Como ler este documento
 Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status, contexto, decisão e consequências. Juntos, eles respondem como vamos construir e quais são as regras do time.
 
@@ -22,26 +24,26 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 
 | ADR | Título | Status |
 | :--- | :--- | :--- |
-| **0001** | Plataforma: stack 100% gratuita (Firebase Spark, Render e GitHub) | Proposto (aguardando aprovação do professor) |
+| **0001** | Plataforma: stack 100% gratuita (Firebase Spark, Render e GitHub) | Aceito (CP4, 29/11/2026, aprovação PO) |
 | **0002** | Backend em Node.js, TypeScript, Fastify e Zod | Aceito |
 | **0003** | Frontend em SPA (React e Vite) separado da API REST | Aceito |
-| **0004** | API em contêiner no Render (plano gratuito) | Proposto (aguardando aprovação do professor) |
-| **0005** | Persistência somente com Firestore (plano Spark) | Proposto (decisão da equipe registrada; aguardando aprovação do professor) |
+| **0004** | API em contêiner no Render (plano gratuito) | Aceito (CP4, 29/11/2026, aprovação PO) |
+| **0005** | Persistência somente com Firestore (plano Spark) | Aceito (CP4, 29/11/2026, aprovação PO) |
 | **0006** | Migrations do PostgreSQL com Drizzle ORM e drizzle-kit | Substituído (pelo ADR-0005) |
-| **0007** | Ingestão do PNCP idempotente, resiliente e agendada pelo GitHub Actions | Proposto (com pendência de decisão) |
+| **0007** | Ingestão do PNCP idempotente, resiliente e agendada pelo GitHub Actions | Aceito (CP4, 29/11/2026, aprovação PO) |
 | **0008** | Score de Aderência determinístico e configurável | Aceito |
 | **0009** | Estratégia de testes em camadas (Vitest e Playwright) | Aceito |
-| **0010** | CI/CD com GitHub Actions | Proposto (aguardando aprovação do professor) |
+| **0010** | CI/CD com GitHub Actions | Aceito (CP4, 29/11/2026, aprovação PO) |
 | **0011** | Docs-as-Code com MkDocs Material | Aceito |
 | **0012** | Escopo do MVP: acompanhar edital x recomendação e aprovação | Proposto |
-| **0013** | Monitoramento com UptimeRobot e logs do Render | Proposto |
-| **0014** | Armazenamento dos arquivos das certidões em produção | Proposto (com pendência de decisão) |
-| **0015** | Voucher x Plano Custo Zero e caminho de volta | Proposto |
+| **0013** | Monitoramento com UptimeRobot e logs do Render | Aceito (CP4, 29/11/2026, aprovação PO) |
+| **0014** | Armazenamento dos arquivos das certidões em produção | Aceito (CP4, 29/11/2026, Opção B — Supabase Storage) |
+| **0015** | Voucher x Plano Custo Zero e caminho de volta | Aceito (CP4, 29/11/2026, aprovação PO) |
 
 ---
 
 ## ADR-0001: Plataforma: stack 100% gratuita (Firebase Spark, Render e GitHub)
-- **Status:** Proposto. Aprovação do Custo Zero: *pendente de registro* (quem, data, link).
+- **Status:** Aceito. Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Data:** 17/10/2026 (v0.1); revisado em 31/10/2026 (v0.2), 05/11/2026 (v0.3) e 14/11/2026 (v0.4).
 - **Contexto:** O LicitaRadar precisa ir ao ar em um ciclo de aproximadamente 2 meses, agora **sem nenhum orçamento de nuvem (teto de US$ 0)**. Frontend, API, banco, agendamento e segredos precisam de hospedagem com pouca operação manual, e o time precisa rodar tudo localmente sem custo (RNF12). Os produtos que a v0.1 usava (Cloud Run, Cloud SQL, Secret Manager e Cloud Scheduler) exigem o plano Blaze do Firebase/Google Cloud, que pede cartão de crédito e não tem limite rígido de gasto. O plano Spark, ao contrário, não gera cobrança: ao esgotar a quota de um produto, ele para de responder até a renovação.
 - **Decisão:** Adotar somente serviços com plano gratuito permanente e sem cartão:
@@ -50,11 +52,12 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
   * **GitHub Actions** para CI/CD e para tarefas agendadas (ingestão e recálculo), ver ADR-0007 e ADR-0010;
   * **GitHub Pages** para a documentação (ADR-0011);
   * **UptimeRobot** (plano gratuito) para monitoramento da API, ver ADR-0013.
+  * **Supabase Storage** (plano gratuito) para arquivos de certidões, ver ADR-0014.
 
   Segredos ficam em GitHub Actions Secrets (CI e deploy) e em variáveis de ambiente do Render (runtime); nunca no repositório. Nenhum projeto Google Cloud ou Firebase será migrado para o plano Blaze, e nenhum serviço pago será contratado sem decisão registrada em novo ADR. Em vez de alertas de orçamento, acompanhar semanalmente o consumo das quotas gratuitas (painéis do Firebase, do Render e dos minutos do GitHub Actions), com meta de ficar abaixo de 60% de cada quota.
 - **Consequências:**
   * *Positivas:* Custo zero e sem risco de cobrança surpresa; o Spark simplesmente bloqueia o excesso.
-  * *Negativas ou trade-offs aceitos:* Quotas pequenas (ver ADR-0004, 0005 e 0007), partida a frio da API depois de reinícios ou implantações, e quatro fornecedores em vez de um (Firebase, Render, GitHub e UptimeRobot), com painéis separados. Produtos que exigem o plano Blaze, como o Cloud Storage for Firebase, não estão disponíveis (ver ADR-0014).
+  * *Negativas ou trade-offs aceitos:* Quotas pequenas (ver ADR-0004, 0005 e 0007), partida a frio da API depois de reinícios ou implantações, e cinco fornecedores em vez de um (Firebase, Render, GitHub, UptimeRobot e Supabase Storage), com painéis separados. Produtos que exigem o plano Blaze, como o Cloud Storage for Firebase, não estão disponíveis (ver ADR-0014).
   * *Neutras ou a observar:* Os limites e as políticas dos planos gratuitos podem mudar; reconferir as páginas oficiais de preço no início de cada Checkpoint.
 - **Impacto operacional:** O Tech Lead cria os projetos (Firebase em Spark e Render) e as contas de serviço no Checkpoint 1. Todos os deploys passam pelo GitHub Actions (ADR-0010). A conta de serviço do deploy do Firebase Hosting tem somente o papel necessário para publicar, sua chave fica em GitHub Secrets e é rotacionada a cada Checkpoint.
 - **Evidências de custo (FinOps):** como não há faturamento, a prova do gasto ≤ US$ 5 é o print do Firebase em Spark, sem conta de cobrança (`docs/finops/evidencias/`). Registrar também os prints do Render Free, do GitHub Actions e do UptimeRobot quando existirem.
@@ -102,8 +105,8 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0004: API em contêiner no Render (plano gratuito)
-- **Status:** Proposto (aguardando registro da aprovação do Custo Zero).
-- **Data:** 17/10/2026 (v0.1); reescrito em 31/10/2026 (v0.2); revisado em 05/11/2026 (v0.3) e 14/11/2026 (v0.4).
+- **Status:** Aceito. Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
+- **Data:** 17/10/2026 (v0.1); reescrito em 31/10/2026 (v0.2); revisado em 05/11/2026 (v0.3), 14/11/2026 (v0.4) e 29/11/2026 (v0.5).
 - **Contexto:** O tráfego do Licita Radar é irregular, e a ingestão e o recálculo diário não precisam passar pela API (ADR-0007). O Cloud Run foi descartado porque exige o plano Blaze (cartão e sem limite rígido de gasto). O Render oferece web service gratuito, sem cartão, que roda contêiner Docker, mas fica em repouso após 15 minutos sem requisições e leva cerca de 1 minuto para voltar. As 750 horas gratuitas por mês dão para **um** serviço ligado o mês inteiro (31 dias = 744 horas), mas não para dois. O Plano Custo Zero prevê que o UptimeRobot consulte o `/readyz` a cada 5 minutos (ADR-0013), o que mantém o serviço acordado. O RNF01 (escalabilidade automática) e o RNF02 (disponibilidade) não são plenamente atendidos nesse plano.
 - **Decisão:** Executar a API Fastify em contêiner Docker no Render Free, com **um único serviço** (produção) e **sem serviço de staging**. A imagem de produção usa um Dockerfile próprio (build em dois estágios com `node:22-bookworm-slim`, `npm ci --omit=dev` e `npm start`, escutando em `0.0.0.0` na porta definida pela variável `PORT` do Render); o Dockerfile de `server/` continua sendo o do `docker compose` (modo dev). A API é sem estado (o Render pode reiniciá-la a qualquer momento), com logs estruturados em JSON (com `requestId` em cada requisição) e as rotas `/healthz` (a API está de pé) e `/readyz` (as dependências respondem).
   * **Monitoramento e keep-alive:** o UptimeRobot consulta `/readyz` a cada 5 minutos (ADR-0013). Como o intervalo é menor que os 15 minutos de inatividade do Render, o serviço não entra em repouso e a partida a frio deixa de aparecer no uso normal. O custo é aceito: o serviço consome cerca de 720 a 744 horas por mês das 750 gratuitas. Por isso o workspace do Render **não pode ter outro web service gratuito ligado**, e as horas consumidas são conferidas toda semana (ADR-0001). Se o monitor for pausado, aquecer a API manualmente antes de demonstrações e testes E2E.
@@ -122,7 +125,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0005: Persistência somente com Firestore (plano Spark)
-- **Status:** Proposto. Decisão técnica da equipe registrada (Opção A, Firestore-only); aprovação do professor para a troca de stack: *pendente de registro* (quem, data, link).
+- **Status:** Aceito. Decisão da equipe (Opção A, Firestore-only). Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Decidido por:** Júlia Neiva Lima (Tech Lead) e Giovanni Dornelas (DevOps).
 - **Data:** 17/10/2026 (v0.1); reescrito em 31/10/2026 (v0.2); revisado em 05/11/2026 (v0.3); decisão Firestore-only registrada em 14/11/2026 (v0.4).
 - **Contexto:** O modelo tem dados de cadastro (Organizações, Usuários, Perfil, Certidões), a base global de editais do PNCP e dados de leitura intensa por empresa (scores do feed e alertas). É preciso isolamento entre organizações (RNF06), ingestão idempotente de editais, identificados pelo número de controle do PNCP, e um ambiente local sem custo (RNF12). Sem orçamento, o Cloud SQL não é possível (não tem plano gratuito). O código atual já usa **somente o Firestore** (certidões, perfil e seed golden), e o Firebase Emulator Suite já está configurado no ambiente local e no CI. O feedback do tutor (Checkpoints 1 e 2) aceitou que isso é razoável e mais barato para o MVP, mas pediu que ADR e código dissessem o mesmo. O Firestore no Spark dá 1 GiB de armazenamento, 50 mil leituras, 20 mil escritas e 20 mil exclusões por dia.
@@ -143,6 +146,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
   * *Negativas ou trade-offs aceitos:* Sem consultas relacionais, os filtros do feed dependem de índices e de consultas simples do Firestore (e de filtragem no servidor). As quotas diárias são **compartilhadas por todo o sistema**: os 20 mil de escritas incluem scores (até 12.000), editais coletados, perfis e certidões, então o volume diário de editais precisa ser medido (ADR-0007) e, se necessário, N ou os filtros de coleta são reduzidos. Ao esgotar a quota, as operações são recusadas até o dia seguinte. Não há backup gerenciado nem exportação (ver Backup acima).
   * *Neutras ou a observar:* Acompanhar semanalmente o armazenamento e as leituras, escritas e exclusões do Firestore. Atualizar a documentação de Arquitetura, que ainda cita só o PostgreSQL, para descrever o Firestore e a nova hospedagem. Se o produto crescer além das quotas do Spark, reabrir esta decisão em novo ADR (ver caminho de volta no ADR-0015).
 - **Impacto operacional:** O Firebase Emulator Suite já está configurado no docker-compose desde o Checkpoint 1. Credenciais da conta de serviço em GitHub Secrets (workflows de ingestão e backup) e nas variáveis de ambiente do Render (API). Os ADRs 0006 (migrations) e o trecho de migrations do ADR-0010 deixam de valer.
+- **Custo do recálculo de perfil (US08, CP4):** ao salvar o perfil, a API consulta todos os editais com `dataLimite >= agora` (1 leitura por edital em aberto) e grava/remove os scores resultantes. Com base nos dados do golden set (8 editais), cada recálculo custa aproximadamente N leituras + (scores aprovados) escritas + (scores descartados) exclusões. Com 200 editais abertos e 10 empresas simultâneas, o pior caso é 200 leituras + 200 escritas = 400 operações por recálculo, bem abaixo das 50 mil leituras e 20 mil escritas diárias do Spark. Para limitar frequência, recomenda-se no máximo 1 recálculo por empresa a cada 5 minutos. Registrado em 29/11/2026, referência: issue [#78](https://github.com/LicitaRad4r/documentation/issues/78).
 - **Decisões substituídas:**
   * **v0.2 → v0.4 (14/11/2026), PostgreSQL no Neon Free e Firestore:** o time escolheu a Opção A ("Firestore-only no MVP") da pendência aberta na v0.3. O texto anterior da Decisão dizia: "Manter dois bancos, ambos gratuitos. O Firestore é mantido (em vez de mover os scores para o PostgreSQL) porque o Checkpoint 1 o prevê e o emulador já está configurado no ambiente local. **PostgreSQL no Neon Free** (contêiner Docker via docker-compose no ambiente local) guarda os dados relacionais: organizações, usuários, editais e certidões. Retenção: manter só editais com prazo aberto e os encerrados há até 90 dias; PDFs e textos completos não são armazenados. A API usa a conexão com pool; as migrations usam a conexão direta (ADR-0006). **Firestore no Spark** guarda scores do feed e alertas por empresa, protegidos por Security Rules `deny-all` (acesso só pela API). Para caber nas quotas, guarda-se apenas os N melhores scores de cada empresa (N inicial = 200, configurável) e só se grava um documento quando a nota ou o detalhamento mudou. Orçamento de escritas: empresas × N ≤ 12.000 por dia (60% da quota). Localmente e no CI, o Firebase Emulator Suite simula o Firestore. DBeaver ou pgAdmin servem para inspecionar o PostgreSQL."
   * As consequências da v0.2 citavam: integridade referencial e unicidade de editais no PostgreSQL; o Neon Free com 0,5 GB, 100 horas de computação por mês, repouso após alguns minutos ociosos e restauração de cerca de 6 horas; scores e alertas recalculáveis a partir do PostgreSQL ("o PostgreSQL é a fonte da verdade; o Firestore é reconstruível"); e backup por `pg_dump` semanal em workflow do GitHub Actions, com retenção de 30 dias. Todos foram substituídos pelo texto acima (a fonte da verdade agora é o Firestore, e o backup passa a ler dele).
@@ -168,7 +172,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0007: Ingestão do PNCP idempotente, resiliente e agendada pelo GitHub Actions
-- **Status:** Proposto, **com pendência de decisão** (forma de disparo da ingestão) e **pendência de evidência** (contrato real do PNCP).
+- **Status:** Aceito (CP4, 29/11/2026). Aprovação registrada pela PO (mariajulia-senaa), issue [#79](https://github.com/LicitaRad4r/documentation/issues/79). Pendência de disparo fechada: Opção B (rota protegida). Contrato PNCP: confirmado pelas fixtures gravadas.
 - **Data:** 17/10/2026 (v0.1); revisado em 31/10/2026 (v0.2), 05/11/2026 (v0.3) e 14/11/2026 (v0.4).
 - **Contexto:** A fonte de dados do Licita Radar é a API do PNCP, que recebe um grande volume de editais por dia e, como serviço governamental, pode ficar instável, lenta ou devolver respostas mal formadas. Falhas aqui fazem o feed ficar poluído ou incompleto, riscos tratados como altos na Estratégia de Testes (R4 e R5). Sem orçamento, não há Cloud Scheduler nem tarefas em nuvem; e o volume diário precisa caber na quota do Firestore no Spark (1 GiB de armazenamento e 20 mil escritas por dia, compartilhadas com o restante do sistema, ver ADR-0005).
 - **Decisão:** Coletar os editais uma vez por dia, de forma automática e idempotente, por um **workflow agendado do GitHub Actions** (`schedule`, com disparo manual por `workflow_dispatch`) que executa o script de coleta diretamente contra o Firestore (credenciais da conta de serviço em GitHub Secrets), sem passar pela API e portanto sem depender dela estar acordada. O número de controle do PNCP é a chave única de cada edital (é o ID do documento no Firestore), e a gravação é um `upsert`. Falhas (timeout, erro 500, JSON mal formado) geram nova tentativa com reprocessamento, e as falhas de cada coleta são registradas. Uma coleta interrompida retoma do ponto certo (checkpoint), sem duplicar, com teto de documentos por execução. Cada payload é validado com Zod e normalizado: valor como `1.234,56` vira `1234.56`, datas viram ISO em UTC, a UF vai para maiúsculas e campos ausentes viram nulo. Para conter o volume, coletam-se apenas editais com recebimento de propostas aberto, só os campos necessários, e uma rotina diária remove editais antigos conforme a retenção do ADR-0005. A base de editais é global e guardada uma única vez, para todas as empresas.
@@ -181,7 +185,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 - **Divergência a resolver (como a ingestão é disparada):** este ADR diz que o workflow executa o script direto contra o banco, sem passar pela API. Mas o workflow atual chama uma rota que não existe. Escolher e registrar (opção, quem decidiu e data):
   * **Opção A (script direto, como neste ADR):** ajustar o workflow para rodar o script; não existe rota nem segredo de rota; o workflow precisa das credenciais do Firestore em GitHub Secrets.
   * **Opção B (rota protegida):** criar `POST /jobs/ingestao-pncp` na API, protegida por segredo (documentar nome do segredo e rotação); a ingestão passa a depender da API acordada (com o UptimeRobot ativo isso deixa de ser um problema na prática, mas continua sendo uma dependência, ver ADR-0004).
-  * A Opção A é coerente com o Custo Zero e com o restante deste ADR; a Opção B exige reescrever o parágrafo de decisão. **Decisão:** *pendente*.
+  * A Opção A é coerente com o Custo Zero e com o restante deste ADR; a Opção B exige reescrever o parágrafo de decisão. **Decisão (CP4, 29/11/2026):** Opção B — rota protegida (`POST /jobs/ingestao-pncp` com token de job em GitHub Secrets). Com o UptimeRobot ativo (ADR-0013), a dependência da API estar acordada é aceitável na prática. Responsável: Giovanni Dornelas (DevOps), aprovado pela PO (mariajulia-senaa), issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Consequências:**
   * *Positivas:* Custo zero; reexecutar a coleta é seguro; o feed não tem editais repetidos. A resiliência a falhas do PNCP é testável com respostas gravadas.
   * *Negativas ou trade-offs aceitos:* Mais lógica de coleta (retry, retomada e registro de falhas) para manter. O agendamento do GitHub Actions pode atrasar minutos e, em repositórios públicos, é pausado após 60 dias sem atividade no repositório. Em repositórios privados, consome os minutos gratuitos mensais. Como o banco é o Firestore, cada edital novo ou alterado custa uma escrita da quota diária de 20 mil.
@@ -229,8 +233,8 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0010: CI/CD com GitHub Actions
-- **Status:** Proposto (aguardando registro da aprovação do Custo Zero).
-- **Data:** 17/10/2026 (v0.1); revisado em 31/10/2026 (v0.2), 05/11/2026 (v0.3) e 14/11/2026 (v0.4).
+- **Status:** Aceito. Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
+- **Data:** 17/10/2026 (v0.1); revisado em 31/10/2026 (v0.2), 05/11/2026 (v0.3), 14/11/2026 (v0.4) e 29/11/2026 (v0.5).
 - **Contexto:** O ciclo é curto e a equipe adota ScrumXP, que exige integração contínua, revisão de código e testes automatizados. O código está no GitHub e o deploy vai para o Firebase Hosting e o Render. O GitHub Actions também executa as tarefas agendadas (ADR-0007), sem custo em repositórios públicos e com cota mensal de minutos em repositórios privados.
 - **Decisão:** Usar o GitHub Actions para CI/CD (RNF09). Em cada pull request, em ordem e parando na primeira falha: lint e tipos, testes unitários com cobertura, integração, contrato da API, E2E e Precisão do score. Nenhum código entra na main sem revisão de pelo menos uma pessoa diferente do autor. O deploy em produção é manual (com aprovação), depois que o smoke test de pré-produção passar (a imagem de produção em contêiner, ligada aos emuladores do Firebase, ver ADR-0004): aciona o deploy do Render e publica o frontend no Firebase Hosting. A aprovação usa GitHub Environments com revisores obrigatórios quando disponível; caso contrário, o deploy é um workflow disparado manualmente (`workflow_dispatch`) por quem não foi o autor da mudança. O CI também faz varredura de segredos.
 - **Cobertura mínima do CI (o que cada job roda):**
@@ -281,7 +285,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0013: Monitoramento com UptimeRobot e logs do Render
-- **Status:** Proposto (aguardando registro da aprovação do Custo Zero).
+- **Status:** Aceito. Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Data:** 14/11/2026.
 - **Contexto:** A v0.1 previa o Cloud Monitoring e o Cloud Logging, que exigem um projeto Google Cloud com faturamento (plano Blaze) e, portanto, estão fora do teto de custo de US$ 0 (ADR-0001). A API roda no Render Free (ADR-0004), que não traz alertas de disponibilidade próprios e entra em repouso depois de 15 minutos sem requisições. O time precisa saber, sem custo, se a API está de pé e conseguir investigar falhas pelos logs.
 - **Decisão:**
@@ -303,7 +307,7 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
 ---
 
 ## ADR-0014: Armazenamento dos arquivos das certidões em produção
-- **Status:** Proposto, **com pendência de decisão** (a decisão é tomada na issue "[CP3] Decidir onde ficam os arquivos das certidões" e deve ser copiada para cá).
+- **Status:** Aceito. Decisão tomada em CP4, 29/11/2026, pela equipe (mariajulia-senaa, PO), issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Data:** 14/11/2026.
 - **Contexto:** O checklist de certidões permite anexar o arquivo da certidão (o critério de aceite limita o upload a 5 MB). O Firestore guarda os metadados (tipo, emissão e validade), mas não é um bom lugar para arquivos: cada documento tem limite de 1 MiB, e o armazenamento total é de 1 GiB, compartilhado com todos os outros dados (ADR-0005). O produto natural do Firebase para arquivos, o **Cloud Storage for Firebase**, exige o plano Blaze, segundo a documentação oficial do Firebase: em projetos Spark, o acesso aos buckets deixa de funcionar (erros 402 e 403). Isso contraria o ADR-0001 (nenhum projeto migra para o Blaze). As certidões são dados de empresas, com isolamento obrigatório entre organizações (RNF06) e tratamento conforme a LGPD.
 - **Critérios para a decisão:** custo US$ 0 e sem cartão (ADR-0001); arquivos de até 5 MB; acesso somente via API, com a empresa vinda do token (RNF06); eliminação dos dados conforme a política de LGPD da Visão (por exemplo, até 30 dias após o fim da assinatura); poucas peças novas para operar.
@@ -314,18 +318,18 @@ Cada ADR registra uma decisão técnica do LicitaRadar em quatro partes: status,
   * **D. Guardar o arquivo dentro do Firestore (por exemplo, em pedaços):** inviável na prática para 5 MB e consome o 1 GiB gratuito rapidamente.
   * **E. Disco do contêiner no Render Free:** o plano gratuito não tem disco persistente (a confirmar); o arquivo se perderia a cada reinício. Descartada.
   * **F. Sem upload no MVP: só metadados e um link informado pela empresa (por exemplo, o Drive da própria empresa):** custo zero e nenhuma peça nova, mas muda o critério de aceite de upload e transfere a guarda do arquivo à empresa; exige decisão do PO.
-- **Decisão:** *Pendente.* Preencher com a alternativa escolhida, quem decidiu, a data e o link da issue. A alternativa A só vale com exceção aprovada e novo ADR; a F exige ajuste do critério de aceite.
-- **Consequências (a completar depois da decisão):**
-  * *Positivas:* a definir.
-  * *Negativas ou trade-offs aceitos:* a definir. Em qualquer opção externa ao Firebase, as chaves ficam em GitHub Secrets e nas variáveis do Render (ADR-0001), e o navegador nunca recebe acesso direto ao bucket: o download passa por URL assinada de curta duração emitida pela API depois de validar a empresa.
-  * *Neutras ou a observar:* Reconferir os limites oficiais no início de cada Checkpoint (ADR-0001). Definir a rotina de remoção dos arquivos quando a empresa encerrar a assinatura.
+- **Decisão (CP4, 29/11/2026):** **Opção B — Supabase Storage no plano gratuito.** Escolhida por ser a única alternativa que atende todos os critérios: custo US$ 0, sem cartão, suporta arquivos de até 5 MB, acesso exclusivo via API (URLs assinadas de curta duração) e sem a necessidade de migrações. Decidido por: Júlia Neiva Lima (Tech Lead) e Giovanni Dornelas (DevOps), com aprovação da PO (mariajulia-senaa). Link da issue: [#79](https://github.com/LicitaRad4r/documentation/issues/79). Limites do plano gratuito do Supabase (consultado em 29/11/2026, https://supabase.com/pricing): 1 GB de armazenamento, 50 MB por arquivo, 2 GB de tráfego, pausa de projetos inativos após 7 dias. Mitigação da pausa: um passo semanal no workflow de exportação do Firestore (ADR-0005) que lista o bucket do Supabase, mantendo o projeto ativo.
+- **Consequências:**
+  * *Positivas:* custo zero, sem cartão, suporte a arquivos de até 5 MB, acesso via URL assinada de curta duração, isolamento de tenant garantido pela API, sem nova ferramenta de banco de dados.
+  * *Negativas ou trade-offs aceitos:* quinto fornecedor (Supabase) além de Firebase, Render, GitHub e UptimeRobot; a pausa de 7 dias por inatividade exige mitigação ativa (passo semanal no workflow); a cota de 1 GB é compartilhada com todos os uploads; as chaves do Supabase ficam em GitHub Secrets e nas variáveis do Render (ADR-0001), e o navegador nunca recebe acesso direto ao bucket: o download passa por URL assinada de curta duração emitida pela API depois de validar a empresa.
+  * *Neutras ou a observar:* reconferir os limites oficiais no início de cada Checkpoint (ADR-0001). Definir a rotina de remoção dos arquivos quando a empresa encerrar a assinatura. Adicionar o Supabase à lista de fornecedores do ADR-0001 (já feito nesta versão).
 - **Impacto operacional:** Depois da decisão: atualizar o contrato OpenAPI do upload e do download, os testes de isolamento de tenant (CT-SEG) para incluir os arquivos e a documentação de LGPD.
 - **Referências:** Relacionados: ADR-0001, ADR-0005. Issues: [#68](https://github.com/LicitaRad4r/documentation/issues/68) e "[CP3] Decidir onde ficam os arquivos das certidões".
 
 ---
 
 ## ADR-0015: Voucher x Plano Custo Zero e caminho de volta
-- **Status:** Proposto (aguardando registro da aprovação do Custo Zero).
+- **Status:** Aceito. Aprovação registrada pela PO (mariajulia-senaa) em 29/11/2026, issue [#79](https://github.com/LicitaRad4r/documentation/issues/79).
 - **Data:** 14/11/2026. Registro formal de uma decisão que vale desde 31/10/2026 (v0.2); o prazo original para decidir era 01/11/2026.
 - **Contexto:** A v0.1 (17/10/2026) foi escrita com US$ 50 em créditos (voucher) do Google Cloud, que sustentavam o Cloud Run, o Cloud SQL, o Secret Manager e o Cloud Scheduler. O voucher terminou em 31/10/2026, e o Caderno exige gasto de no máximo US$ 5 por projeto. Era preciso decidir entre depender de um novo voucher ou adotar o Plano Custo Zero. O Plano Custo Zero exige um ADR e a aprovação do professor para cada exceção ao Caderno, e o Definition of Done exige um ADR para qualquer recurso novo na nuvem.
 - **Decisão:** Adotar o **Plano Custo Zero** (teto de custo de US$ 0), como já descrito nos ADRs 0001, 0004, 0005, 0007, 0010 e 0013: Firebase em Spark, Render Free, GitHub Actions e UptimeRobot, sem plano Blaze e sem cartão. A decisão não depende de um novo voucher chegar.
