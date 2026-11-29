@@ -18,22 +18,34 @@ Ficam para depois do MVP:
 
 ## O que entra no MVP
 
-A situação abaixo foi conferida no repositório do código em 09/11/2026, na `main`.
+A situação abaixo foi conferida no repositório de código em **29/11/2026**, na `main` (último PR: #53).
 
-| # | Jornada | Versão do MVP | Histórias | Situação em 09/11 |
+| # | Jornada | Versão do MVP | Histórias | Situação em 29/11 |
 | :- | :--- | :--- | :--- | :--- |
-| 1 | **Configurar o perfil** | Termos, UFs, modalidades e faixa de valor, numa tela | US08 | API na `main` (`GET/PUT /v1/perfil`). **Falta a tela**, que ainda não existe na `main` |
-| 2 | **Ver o feed ranqueado** | Editais reais do PNCP, ordenados pelo Score, com filtros e detalhe | US07, US09, US10, US11, US12 | Feed, filtros, score e ingestão do PNCP na `main` (rota `POST /jobs/ingestao-pncp` e workflow). **Falta ativar a ingestão em produção** (secrets e variável do repositório). Detalhe (US12): a API está no contrato (`GET /v1/editais/{editalId}`), mas **falta a tela de detalhe no front** |
-| 3 | **Acompanhar edital** | Quadro para marcar o edital de interesse e mudar a etapa: Interessado → Preparando → Enviado → Resultado | US20 | Não iniciado. **Jornada nova do Checkpoint 3: PR até 15/11** |
-| 4 | **Controlar certidões** | Upload com validade, status Urgente / Atenção / Em dia / Vencida e renovação | US14, US15, US16 | API e tela de listagem e renovação na `main`. O front ainda sobe com `VITE_API_MOCK=true` por padrão. **Falta a tela de envio de certidão nova (US14)**: o front só tem a renovação. Os arquivos são gravados em disco local (ver riscos) |
-| 5 | **Receber alertas** | Só dentro da plataforma: selo nas certidões a vencer | US16 | Selo pronto |
-| — | **Acesso e segurança** | Login com e-mail e senha; Decisor e Analista com permissões separadas | US02, US06 | Segurança da API, tela de login e CORS na `main` |
+| 1 | **Configurar o perfil** | Termos, UFs, modalidades e faixa de valor, numa tela | US08 | API (`GET/PUT /v1/perfil`) e tela na `main` (#35, #41). **Pendente:** salvar o perfil ainda não recalcula o feed; os scores só mudam na próxima ingestão |
+| 2 | **Ver o feed ranqueado** | Editais reais do PNCP, ordenados pelo Score, com filtros e detalhe | US07, US09, US10, US11, US12 | Feed, filtros, score e ingestão na `main`. Detalhe do edital com tela (#34) e API (`GET /v1/editais/{editalId}`, #53). **Pendente:** o feed ainda mostra editais com prazo encerrado; a ingestão não retoma de onde parou; confirmar se a ingestão agendada está ligada em produção (`ENABLE_PNCP_INGEST`) |
+| 3 | **Acompanhar edital** | Quadro para marcar o edital de interesse e mudar a etapa: Interessado → Preparando → Enviado → Resultado | US20 | **Pronto:** API (#38) e quadro com arrastar, Resultado e selos de prazo (#40). Jornada nova do Checkpoint 3 |
+| 4 | **Controlar certidões** | Envio com validade, status Urgente / Atenção / Em dia / Vencida e renovação | US14, US15, US16 | Listagem e renovação prontas. Tela de envio de certidão nova pronta (#48). **Pendente:** a API ainda não tem o `POST /v1/certidoes`, então o envio de certidão nova falha em produção; os arquivos ficam no disco do Render (ver riscos) |
+| 5 | **Receber alertas** | Só dentro da plataforma: selo nas certidões a vencer | US16 | **Pronto:** selo calculado a cada consulta |
+| — | **Acesso e segurança** | Login com e-mail e senha; Decisor e Analista com permissões separadas | US02, US06 | **Pronto:** login, papéis no token, isolamento entre empresas, regras deny-all do Firestore, CORS, saída depois de 4 horas sem atividade (#47) e testes de autorização (#46) |
 
-A numeração desta tabela é a do Caderno. Em [Jornadas de Utilizador](../../jornadas.md) a numeração é outra (por exemplo, o acompanhamento é a Jornada 2); a tabela de correspondência está lá.
+A numeração desta tabela é a do Caderno. Em [Jornadas do Usuário](../../jornadas.md) a numeração é outra (por exemplo, o acompanhamento é a Jornada 2); a tabela de correspondência está lá.
 
 ### Como as contas existem sem a tela de cadastro
 
 As empresas e os usuários da demonstração são criados por um **script de seed**: duas empresas, cada uma com um Decisor e uma Analista. A separação de papéis continua real e demonstrável, porque é verificada no token e na API, e não na tela de convite.
+
+---
+
+## Riscos e pendências do MVP
+
+| Risco | Efeito | O que fazer |
+| :--- | :--- | :--- |
+| `POST /v1/certidoes` não existe na API | O Decisor não consegue enviar uma certidão nova em produção (a tela existe, a API responde 404) | Implementar a rota (Back-End) antes do Demo Day |
+| Arquivos das certidões no disco do Render | O plano gratuito não guarda arquivos: eles somem quando o serviço reinicia ou é publicado de novo | Decidir o ADR-0014 (Supabase Storage no plano gratuito) |
+| Perfil não recalcula o feed | Quem muda o perfil não vê o feed mudar até a próxima ingestão | Recalcular os scores da empresa ao salvar o perfil |
+| Feed com editais encerrados | O feed se enche de editais que já não aceitam proposta | Filtrar pelo prazo no feed e apagar os scores de editais encerrados |
+| Ingestão sem retomada | Editais além das primeiras páginas de cada modalidade nunca entram | Guardar a página onde a coleta parou |
 
 ---
 
@@ -64,8 +76,8 @@ Depois que um edital interessa, o MVP precisa de **uma** forma de seguir com ele
 
 **Escolha: opção A, *Must have*.** Ela cobre a jornada até o fim, ataca a perda de prazos (uma das duas dores centrais da Visão do Produto), segue o Caderno e é a menor das duas. A opção B vira evolução: a recomendação pode entrar depois como uma etapa antes de "Interessado".
 
-A escolha era condicional, com data de corte em 15/11. Em 09/11/2026 ela passou a *Must have*, porque o Checkpoint 3 pede uma jornada nova da S5–S6 marcada como *Must* e com critério de aceite numérico, e o acompanhamento é a jornada nova do LicitaRadar. A ingestão do PNCP e a tela de perfil vêm antes.
+A escolha era condicional, com data de corte em 15/11. Em 09/11/2026 ela passou a *Must have*, porque o Checkpoint 3 pede uma jornada nova da S5–S6 marcada como *Must* e com critério de aceite numérico, e o acompanhamento é a jornada nova do LicitaRadar. A ingestão do PNCP e a tela de perfil vieram antes. O quadro ficou pronto no Checkpoint 3 (PRs #38 e #40).
 
-Os critérios de aceite da US20 estão em [Histórias de Utilizador](../../../../backlog/historias.md#us20-acompanhar-edital).
+Os critérios de aceite da US20 estão em [Histórias de Usuário](../../../../backlog/historias.md#us20-acompanhar-edital).
 
 ---
