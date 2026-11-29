@@ -17,7 +17,7 @@ No LicitaRadar, a abordagem elimina o trabalho braçal e eleva o papel do analis
 
 ## A ingestão não depende do perfil
 
-A coleta de editais no PNCP é **global e idempotente**: todos os editais são normalizados e guardados uma única vez, para todas as empresas. O perfil só entra no momento de calcular o Score de cada empresa. Assim, quando o perfil muda, os editais já coletados podem ser reavaliados sem nova coleta.
+A coleta de editais no PNCP é **global e idempotente**: todos os editais são normalizados e guardados uma única vez, para todas as empresas. O perfil só entra no momento de calcular o Score de cada empresa. Assim, quando o perfil muda, os editais já coletados podem ser reavaliados sem nova coleta. No MVP, o Score é calculado na ingestão diária; o recálculo ao salvar o perfil ainda está pendente (ver [Score de Aderência](score.md#3-armazenamento-e-gatilhos-de-recalculo)).
 
 ---
 
@@ -34,7 +34,7 @@ Os filtros se dividem em **seis categorias**. Cada uma pode **eliminar** o edita
 | 2.3 Termos-chave | Sim | Nenhum termo corresponde ao edital | Sim | Não se aplica: perfil exige termos |
 | 2.4 Valor estimado | Não | O valor está mais de 10% fora da faixa | Sim | O critério sai do cálculo |
 | 2.5 Modalidade | Não | A modalidade não está entre as aceitas | Sim | O critério sai do cálculo |
-| **2.6 Categoria (PNCP)** | Não | A categoria do edital é diferente da selecionada (salvo se vier sem categoria) | Não (Apenas funil) | O critério sai do cálculo |
+| **2.6 Categoria (segmento)** | Não | O segmento do edital é diferente do selecionado (salvo se o edital vier sem segmento) | Não (apenas funil) | O critério sai do cálculo |
 
 ### 2.1. Filtro de datas e prazos
 
@@ -56,7 +56,7 @@ Define as regiões onde a empresa tem capacidade logística para atuar.
 
 É o filtro mais crítico para a precisão da busca. Cruza as palavras definidas pela empresa com o objeto e a descrição da licitação.
 
-- **Comportamento:** inserção de *tags* ou palavras-chave (por exemplo, "computadores", "notebook", "material de escritório").
+- **Comportamento:** inserção de *tags* ou palavras-chave (por exemplo, "computadores", "notebook", "material de escritório"). Cada termo tem no mínimo 2 caracteres, e o perfil aceita até 50 termos.
 - **Regra de negócio (MVP):** busca por correspondência de palavras, sem diferenciar maiúsculas, minúsculas e acentos, e aceitando o plural simples ("notebook" encontra "notebooks"). Termos curtos só correspondem como palavra inteira, para evitar falsos positivos (a sigla "TI" não deve casar com "atividade"). Não há semântica avançada de IA nesta primeira versão, para poupar recursos em nuvem.
 - **Efeito:** se nenhum termo corresponde ao edital, ele é **eliminado**. Termos no objeto principal valem mais do que termos apenas na descrição.
 
@@ -72,16 +72,17 @@ Garante que a empresa não perca tempo com licitações que não justificam o cu
 
 Permite que empresas que só participam de tipos específicos de licitação limitem os resultados.
 
-- **Comportamento:** seleção das modalidades aceitas (por exemplo, Pregão Eletrônico, Concorrência, Dispensa). A empresa pode marcar uma delas como **prioritária**.
-- **Regra de negócio:** se configurado, editais de outras modalidades são eliminados. Modalidades prioritárias pontuam mais que as demais aceitas.
+- **Comportamento:** seleção das modalidades aceitas. No MVP, o sistema trabalha com três: **Pregão Eletrônico**, **Concorrência** e **Dispensa**. Editais do PNCP de outras modalidades não são coletados.
+- **Regra de negócio:** se configurado, editais de outras modalidades são eliminados. A primeira modalidade da lista do perfil é a **prioritária** e pontua mais que as demais aceitas. A tela de perfil ainda não tem um campo para escolher qual é a prioritária: vale a ordem em que ficam gravadas.
 
-### 2.6. Filtro de categoria / catálogo nativo (PNCP)
+### 2.6. Filtro de categoria (segmento)
 
-Atua como um atalho seguro para quem não quer listar dezenas de termos específicos do seu ramo, utilizando a própria classificação oficial do governo.
+Atua como um atalho para quem não quer listar dezenas de termos específicos do seu ramo.
 
-- **Comportamento:** seleção de categorias ou grupos de contratação baseados no catálogo que a API do PNCP já fornece nativamente (ex: categorias de Materiais, Serviços ou Obras, baseados no Padrão CATMAT/CATSER).
-- **Exemplo de uso:** uma empresa seleciona a categoria "Serviços de Tecnologia da Informação". O sistema filtra automaticamente as licitações dessa categoria sem precisar de uma lista de "termos ocultos" mantida pela nossa equipe.
-- **Regra de negócio (MVP):** a filtragem é feita pelo código ou *tag* de categoria retornado no JSON da API do PNCP. Se um edital for publicado pelo órgão sem a devida categorização (campo vazio na API), o sistema ignora esta restrição para esse edital específico, garantindo que o usuário não perca oportunidades por erro de preenchimento do governo.
+- **Comportamento:** a empresa escolhe um ou mais segmentos de uma lista fixa: **Saúde**, **Educação**, **TI**, **Construção civil** e **Serviços gerais**.
+- **Regra de negócio:** se a empresa escolheu segmentos e o edital pertence a outro, o edital é eliminado. Se o edital não tem segmento, a restrição é ignorada para ele, para que a empresa não perca oportunidades por falta de classificação.
+- **Situação no MVP:** o filtro existe na API e no cálculo do Score, mas ainda **não tem efeito prático**. A API de consulta do PNCP não informa o segmento, então a ingestão grava os editais sem segmento, e a tela de perfil não mostra esse campo.
+- **Evolução:** usar a classificação oficial de materiais e serviços do governo (CATMAT/CATSER), quando o PNCP oferecer esse dado na consulta, ou deduzir o segmento a partir do objeto do edital.
 
 ---
 
@@ -102,7 +103,8 @@ Os filtros configurados não servem só para esconder editais, mas para **ranque
 
 Os filtros de refinamento **não alteram o Score** nem o perfil da empresa. Eles agem sobre os editais que já são elegíveis para a empresa:
 
-- A filtragem é feita no **servidor**, sobre campos já guardados, com paginação. Assim funciona mesmo com muitos editais e sem recalcular o Score.
+- Os filtros disponíveis no feed são: **palavra no objeto**, **UF**, **município**, **modalidade**, **faixa de valor**, **prazo** e **data de publicação**. Eles ficam guardados no endereço da página, então continuam aplicados ao recarregar ou voltar no navegador.
+- A filtragem é feita no **servidor**, sobre campos já guardados, com paginação de 20 editais por página. Assim funciona sem recalcular o Score.
 - O refinamento **só restringe**: um termo temporário esconde editais, mas não traz de volta editais que o perfil já descartou. Para ampliar a busca, o Analista precisa alterar o Perfil de Fornecedor.
 - O ranqueamento original é mantido. Um edital que corresponda ao termo temporário aparece na posição do seu Score de perfil.
 
@@ -112,15 +114,8 @@ Os filtros de refinamento **não alteram o Score** nem o perfil da empresa. Eles
 
 Para o **Usuário Operacional** (Analista de Licitações), a interface dos filtros deve equilibrar automação com flexibilidade diária:
 
-1. **Perfil de Fornecedor (fixo):** uma página de "Configurações de Conta" onde ficam os filtros globais da empresa, que formam a base do feed.
-2. **Barra de refinamento (dinâmica):** uma área visível no topo do feed onde o Analista pode, a qualquer momento, adicionar uma palavra-chave temporária ou ajustar a data para explorar o dia, sem alterar o perfil base da empresa.
+1. **Perfil de Fornecedor (fixo):** a página **Perfil**, onde ficam os filtros globais da empresa (termos, UFs, modalidades, faixa de valor e prazo mínimo), que formam a base do feed. Quando o feed fica vazio, ele leva o usuário direto para essa página.
+2. **Barra de refinamento (dinâmica):** uma área no topo do feed onde o Analista pode, a qualquer momento, buscar uma palavra ou combinar os filtros do dia, sem alterar o perfil da empresa. Cada filtro ativo aparece como uma etiqueta que pode ser removida.
 3. **Indicadores visuais:** cada edital no feed exibe pequenas *tags* mostrando quais critérios foram atendidos e a urgência do prazo (por exemplo, uma tag `[DF]`, uma tag `[R$ 100k]` ou uma tag `[Encerra em 2 dias]`), acelerando a decisão. Os rótulos sempre trazem **texto** além da cor, para não depender só de cor.
 
 ---
-
-## Histórico de versões
-
-| Versão | Data | Descrição | Autor |
-| :---: | :---: | :--- | :--- |
-| `1.0` | 14/10/2026 | Versão inicial | Maria Julia Sena |
-| `1.1` | 15/10/2026 | Alinhamento com o Score: efeito de cada filtro (elimina ou pontua), filtro não configurado, ingestão global, refinamento no servidor, alteração para Categoria (PNCP) | Maria Júlia Sena |
