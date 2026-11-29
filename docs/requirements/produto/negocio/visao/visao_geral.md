@@ -65,23 +65,33 @@ A figura a seguir apresenta o diagrama de Ishikawa, com as causas organizadas pe
 
 ## Diagrama de Escopo do MVP
 
+O MVP tem cinco jornadas, apoiadas por duas capacidades do sistema: a ingestão diária do PNCP e o cálculo do Score de Aderência. O detalhamento está no [Escopo do MVP](escopo.md).
+
 ```mermaid
 flowchart LR
-    A[LicitaRadar - Visão do Produto] --> B(MVP - Em Escopo)
-    A --> C(Fora do Escopo)
+    A[LicitaRadar] --> B(MVP: no escopo)
+    A --> C(Fora do escopo)
+    A --> D(Depois do MVP)
 
-    B --> B1[1. Configuração de Perfil]
-    B --> B2[2. Ingestão do PNCP & Score]
-    B --> B3[3. Feed de Editais Ranqueado]
-    B --> B4[4. Controlo de Certidões]
-    B --> B5[5. Alertas Proativos]
+    B --> B1[1. Configurar o perfil]
+    B --> B2[2. Feed ranqueado com filtros e detalhe]
+    B --> B3[3. Acompanhar edital até o resultado]
+    B --> B4[4. Controlar certidões]
+    B --> B5[5. Alerta de vencimento na plataforma]
+    B -.-> B6[Base: ingestão do PNCP e Score de Aderência]
 
-    C --> C1[Automação de Lances / Robôs]
-    C --> C2[Envio de Propostas]
-    C --> C3[Leitura de PDFs com OCR]
-    C --> C4[Integração com outros portais]
+    D --> D1[Cadastro self-service e convites]
+    D --> D2[Recomendação da Analista e painel do Decisor]
+    D --> D3[Alertas por e-mail e contador de editais novos]
+
+    C --> C1[Robôs de lance]
+    C --> C2[Envio de propostas]
+    C --> C3[Leitura de PDFs com OCR ou IA]
+    C --> C4[Outros portais além do PNCP]
     C --> C5[Predição de chance de vitória]
 
     style A fill:#2563eb,stroke:#1d4ed8,color:#fff,stroke-width:2px
     style B fill:#16a34a,stroke:#15803d,color:#fff,stroke-width:2px
+    style D fill:#d97706,stroke:#b45309,color:#fff,stroke-width:2px
     style C fill:#dc2626,stroke:#b91c1c,color:#fff,stroke-width:2px
+```

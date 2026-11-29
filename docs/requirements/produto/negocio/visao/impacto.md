@@ -8,7 +8,7 @@ O Produto Mínimo Viável (MVP) do LicitaRadar está organizado em cinco jornada
 2. **Explorar o feed ranqueado:** Apresentação das licitações ordenadas da maior para a menor relevância, poupando horas de triagem manual através da leitura exaustiva de diários oficiais.
 3. **Acompanhar editais:** Registo e acompanhamento das etapas de preparação de cada edital de interesse, até ao limite do prazo legal.
 4. **Controlar certidões:** Monitorização do prazo de validade das certidões de habilitação, classificando-as visualmente (válidas, a vencer ou vencidas).
-5. **Receber alertas:** Notificações proativas dentro da plataforma, avisando sobre novas oportunidades de alta aderência e documentos próximos do vencimento.
+5. **Receber alertas de vencimento:** Dentro da plataforma, cada certidão recebe um selo calculado a cada consulta: **Vencida** (validade já passou), **Urgente** (0 a 15 dias), **Atenção** (16 a 30 dias) ou **Em dia** (31 dias ou mais). No MVP não há aviso por e-mail ou push, nem alerta de editais novos.
 
 ---
 
@@ -21,6 +21,7 @@ Para manter o foco e entregar com qualidade dentro do ciclo ágil atual (Checkpo
 *   OCR ou Inteligência Artificial aplicada à leitura em massa de PDFs de editais.
 *   Integração com outros portais além do Portal Nacional de Contratações Públicas (PNCP).
 *   Predição de chance de vitória (o Score mede aderência ao perfil, não probabilidade de ganhar).
+*   Alertas por e-mail ou push e alerta de editais novos (contador de editais novos, US21): ficam para depois do MVP.
 
 ---
 
