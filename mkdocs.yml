@@ -67,6 +67,9 @@ nav:
     - EP/BVA v1: Testes/ep-bva-v1.md
     - Matriz de Rastreabilidade: Testes/matriz-rastreabilidade.md
     - Relatório de Testes (CP2): Testes/relatoriocp2.md
+    - Relatório de Testes (CP4): Testes/relatoriocp4.md
+    - Autorização por Rota: Testes/autorizacao-rotas.md
+    - Evidências do CP4 (cobertura e JUnit): Testes/cp4/README.md
     - Roteiro E2E (API real): Testes/roteiro-e2e-api-real.md
     - Validação manual da API (Postman): Testes/testes-manuais.md
 
