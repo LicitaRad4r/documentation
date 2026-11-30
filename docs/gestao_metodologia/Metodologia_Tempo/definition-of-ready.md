@@ -57,8 +57,8 @@ O DoR é um artefato de engenharia de requisitos e vem antes da [Definition of D
 - Quando o prazo aperta, o que está mais acima no backlog entra primeiro; mudanças de prioridade são registradas na issue.
 
 ### 4. Dependências técnicas mapeadas
-- Estão listados: a API do PNCP e suas fixtures de teste, tabelas e migrations do PostgreSQL, coleções e Security Rules do Firestore, rotas e contrato OpenAPI, e outras histórias que precisam ser entregues antes.
-- **Custo e quotas:** como o teto de custo é de US$ 0, a história diz se aumenta o consumo das quotas gratuitas (escritas e leituras do Firestore, armazenamento ou horas do Neon, horas do Render, minutos do GitHub Actions) e estima esse aumento. Se exigir um serviço novo ou um plano pago, precisa de ADR ou de aprovação do Tech Lead antes de entrar no sprint.
+- Estão listados: a API do PNCP e suas fixtures de teste, arquivos no Supabase Storage, coleções e Security Rules do Firestore, rotas e contrato OpenAPI, e outras histórias que precisam ser entregues antes.
+- **Custo e quotas:** como o teto de custo é de US$ 0, a história diz se aumenta o consumo das quotas gratuitas (escritas e leituras do Firestore, armazenamento do Supabase, horas do Render, minutos do GitHub Actions) e estima esse aumento. Se exigir um serviço novo ou um plano pago, precisa de ADR ou de aprovação do Tech Lead antes de entrar no sprint.
 - Dependências ainda não resolvidas são registradas como bloqueio, com responsável.
 
 ### 5. Mockups de tela ou wireframes (se aplicável)

@@ -66,8 +66,8 @@ A DoD é um artefato de engenharia de requisitos e vem depois da [Definition of 
 
 ### 6. Nenhum recurso novo de nuvem nem plano pago sem ADR ou aprovação do Tech Lead
 - O teto de custo do projeto é de **US$ 0** (ADR-0001). Ninguém ativa o plano Blaze, cadastra cartão de crédito ou contrata um plano pago.
-- Criar qualquer serviço ou recurso novo exige um ADR que o descreva ou a aprovação do Tech Lead, registrada no PR. Isso inclui projetos Firebase, projetos ou branches do Neon, serviços do Render e workflows agendados do GitHub Actions.
-- Mudanças que aumentem de forma relevante o uso das quotas gratuitas (escritas e leituras do Firestore, armazenamento do Neon, horas do Render, minutos do GitHub Actions) seguem a mesma regra, e o PR informa o impacto estimado.
+- Criar qualquer serviço ou recurso novo exige um ADR que o descreva ou a aprovação do Tech Lead, registrada no PR. Isso inclui projetos Firebase, projetos do Supabase, serviços do Render e workflows agendados do GitHub Actions.
+- Mudanças que aumentem de forma relevante o uso das quotas gratuitas (escritas e leituras do Firestore, armazenamento do Supabase, horas do Render, minutos do GitHub Actions) seguem a mesma regra, e o PR informa o impacto estimado.
 - O motivo é que, ao esgotar uma quota gratuita, o serviço deixa de responder até a renovação; o consumo é conferido toda semana, com meta de ficar abaixo de 60% de cada quota.
 
 ---
