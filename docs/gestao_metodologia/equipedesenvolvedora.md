@@ -1,33 +1,36 @@
-# Interação entre Equipe e Cliente
+# Equipe e Comunicação
 
-## Composição da Equipe
+## Composição da equipe
 
-A estrutura da equipe do LicitaRadar foi definida para cobrir todas as frentes de engenharia, produto e qualidade, garantindo fluidez no desenvolvimento ágil:
+A equipe tem seis pessoas, cada uma com um papel fixo. Os papéis são os mesmos dos cartões da [página inicial](../index.md#equipe).
 
 | Papel | Responsável | Responsabilidades |
 | :--- | :--- | :--- |
-| **Product Owner (PO)** | Maria Júlia Sena | Representa o usuário final (sócio e analista), prioriza o *backlog* (MoSCoW), garante o alinhamento com a Visão do Produto e valida os critérios de aceite. |
-| **Tech Lead** | Júlia Neiva | Lidera as decisões de arquitetura (ADRs), a modelagem de dados e a infraestrutura. |
-| **Desenvolvedores Full Stack** | João Paulo Barbosa, Luis Felipe Albuquerque, Kauan Tarchetti e Giovanni Dornelas | Atuam em todas as camadas: front-end (React), back-end (Fastify), testes automatizados e pipeline de CI/CD. |
+| **Product Owner (PO)** | Maria Júlia Sena ([@mariajulia-senaa](https://github.com/mariajulia-senaa)) | Define e escreve todo o produto. Monta e prioriza o *backlog* (histórias, critérios de aceite e matriz MoSCoW) e representa o usuário (Decisor e Analista) nas decisões. Aprova os *Pull Requests* antes da entrada na `main`, conferindo se a entrega atende aos critérios de aceite. |
+| **Tech Lead** | Júlia Neiva Lima ([@lianeiv](https://github.com/lianeiv)) | Conduz as decisões de arquitetura (ADRs), a modelagem do Firestore (coleções e índices) e a revisão técnica dos *Pull Requests*. Apoia o front-end e o back-end quando há bloqueio. |
+| **Back-End** | Luis Felipe Albuquerque ([@LuisFelipe311](https://github.com/LuisFelipe311)) | Desenvolve a API em Fastify: rotas, regras de negócio (score de aderência, acompanhamento, certidões), ingestão do PNCP, autorização por empresa e papel, testes do servidor e o contrato OpenAPI. |
+| **Front-End** | João Paulo Nunes ([@jpnunes2210](https://github.com/jpnunes2210)) | Desenvolve a aplicação React: telas de feed, busca, detalhe do edital, acompanhamento, certidões e perfil, a integração com a API, o modo *mock* (MSW) e os testes do cliente. |
+| **QA** | Kauan Tarchetti ([@kauantarchetti](https://github.com/kauantarchetti)) | Define a estratégia de testes, os critérios prioritários e o EP/BVA, mantém a matriz de rastreabilidade, escreve testes de integração e autorização, executa o *smoke test* e consolida os relatórios de testes de cada checkpoint. |
+| **DevOps** | Giovanni Dornelas ([@GGdornelas](https://github.com/GGdornelas)) | Mantém os *pipelines* do GitHub Actions (CI, deploy, *preview* do Hosting, ingestão agendada e *smoke test*), o deploy no Render e no Firebase Hosting, os *secrets*, o monitoramento (UptimeRobot, alertas, k6) e o acompanhamento das cotas gratuitas (FinOps). |
+
+Os papéis definem quem responde por cada frente, mas não limitam quem pode contribuir: qualquer pessoa pode abrir um *Pull Request* em outra área, desde que passe pela revisão do responsável.
 
 ---
 
-## Comunicação e Interação
+## Comunicação e interação
 
-Para garantir transparência e fluidez no processo híbrido (ScrumXP), a equipe interage com os tutores e stakeholders do AI Lab, que fazem o papel de cliente do ciclo B2B e validam as entregas nos checkpoints. Internamente, a PO assume a representação constante do usuário final nas decisões de priorização diárias.
+O processo é híbrido (ScrumXP). Os tutores do AI Lab Makers fazem o papel de cliente no ciclo B2B e validam as entregas nos checkpoints. No dia a dia, a PO representa o usuário nas decisões de priorização.
 
-### Ferramentas de Comunicação
+### Ferramentas
 
 | Ferramenta | Uso |
 | :--- | :--- |
-| **WhatsApp** | Canal oficial da comunicação diária assíncrona da equipe, resolução rápida de bloqueios técnicos e avisos de *deploys*. |
-| **Google Meet** | Cerimônias síncronas do Scrum (planejamento, revisão e retrospectiva) e reuniões formais de validação nos checkpoints. |
-| **GitHub (Projects/Issues)** | Ferramenta central para planejamento das sprints, acompanhamento do Kanban, gestão do *backlog* de histórias de usuário e revisão de código (*Pull Requests*). |
+| **WhatsApp** | Comunicação diária da equipe, resolução rápida de bloqueios e avisos de deploy. |
+| **Google Meet** | Reuniões de planejamento e revisões das Sprints. |
+| **GitHub (Projects, Issues e Pull Requests)** | Planejamento das sprints, quadro Kanban, *backlog* de histórias e revisão de código. |
 
-### Métodos e Frequência de Interação
+### Organização 
 
-A cadência de trabalho e feedback baseia-se nos seguintes rituais:
-
-*   **Reuniões de alinhamento semanal:** Reuniões curtas (20 a 30 minutos) para avaliar o que foi concluído, registrar bloqueios, gerir riscos e acompanhar o orçamento de nuvem.
-*   **Revisões de checkpoint (quinzenais):** Coincidem com as datas de entrega dos checkpoints do ciclo B2B, momento em que a equipe apresenta as jornadas funcionais desenvolvidas para a validação externa do cliente/tutores.
-*   **Comunicação técnica contínua:** A equipe técnica interage diariamente por meio de *code reviews* obrigatórios no GitHub antes de qualquer integração de código na branch principal (`main`).
+* **Reunião semanal de alinhamento** (20 a 30 minutos): o que foi concluído, bloqueios, riscos e consumo das cotas gratuitas.
+* **Revisões de checkpoint** (quinzenais): coincidem com as entregas do ciclo B2B, quando a equipe apresenta as jornadas prontas para validação.
+* **Revisão e aprovação contínuas**: todo código passa por *Pull Request*, pelo CI e pela aprovação da PO e da TechLead antes de entrar na `main`.
