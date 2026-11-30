@@ -41,7 +41,7 @@ O repositório também define `CODEOWNERS` por área (frontend, backend, testes,
 
 ## Ingestão Agendada
 
-`.github/workflows/ingestao-pncp.yml` roda todo dia às 06:00 UTC (03:00 em Brasília) e pode ser disparado à mão (`workflow_dispatch`). Ele chama `POST {API_BASE_URL}/jobs/ingestao-pncp` com o `INGEST_JOB_TOKEN`. O job só executa se a variável do repositório `ENABLE_PNCP_INGEST` for `true` e exige os *secrets* `API_BASE_URL` e `INGEST_JOB_TOKEN`. O fluxo da ingestão está em [Backend](../backend.md#ingestao-do-pncp).
+`.github/workflows/ingestao-pncp.yml` roda todo dia às 06:00 UTC (03:00 em Brasília) e pode ser disparado à mão (`workflow_dispatch`). A decisão registrada no [ADR-0007](../decisoes_tecnicas.md) em 18/11/2026 é a **Opção A**: o workflow executa o script de coleta diretamente contra o Firestore, sem rota na API e sem `INGEST_JOB_TOKEN` (credenciais do banco em GitHub Secrets). A descrição anterior — `POST {API_BASE_URL}/jobs/ingestao-pncp` com `INGEST_JOB_TOKEN`, condicionado a `ENABLE_PNCP_INGEST=true` — registra o estado do workflow antes dessa decisão e ainda precisa ser ajustada no repositório `LicitaRadar`. O fluxo da ingestão está em [Backend](../backend.md#ingestao-do-pncp).
 
 ## Documentação
 
@@ -49,7 +49,7 @@ O repositório `documentation` publica o site no GitHub Pages (`deploy-pages.yml
 
 ## Produção (planejada)
 
-Nada abaixo está publicado hoje. É o desenho dos ADRs 0001, 0003, 0004 e 0010, todos ainda **Propostos** (aguardando o registro da aprovação do Custo Zero).
+Nada abaixo está publicado hoje. É o desenho dos ADRs 0001, 0003, 0004 e 0010, todos **Aceitos** (aprovação do Custo Zero registrada em 18/11/2026, issue [#98](https://github.com/LicitaRad4r/documentation/issues/98)).
 
 ```mermaid
 flowchart LR
