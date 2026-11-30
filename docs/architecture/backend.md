@@ -4,7 +4,7 @@ API REST em Node.js, TypeScript e Fastify 5, com validação de entrada em Zod 4
 
 ## Visão Geral
 
-O código é organizado **por funcionalidade**. Cada módulo declara a interface do seu repositório e as implementações reais ficam em `infra/` (Firestore, Firebase Auth). O `server.ts` liga as duas pontas e o `buildApp(deps)` monta a API com essas dependências injetadas, o que permite testar com repositórios em memória e relógio fixo, sem Firebase.
+O código é organizado **por funcionalidade**. Cada módulo declara a interface do seu repositório e as implementações reais ficam em `infra/` (Firestore, Firebase Auth, Supabase Storage). O `server.ts` liga as duas pontas e o `buildApp(deps)` monta a API com essas dependências injetadas, o que permite testar com repositórios em memória e relógio fixo, sem Firebase.
 
 ```text
 server/src/
@@ -13,11 +13,15 @@ server/src/
 ├── auth.ts         # hook único de autenticação e autorização
 ├── erros.ts        # ErroApi e formato Erro
 ├── dominio/        # tipo Edital, normalização de texto, datas de Brasília
-├── perfil/  feed/  certidoes/   # rotas, schemas Zod e regras de cada funcionalidade
+├── perfil/         # perfil da empresa e recálculo do score ao salvar
+├── feed/           # feed ranqueado
+├── edital/         # detalhe do edital
+├── acompanhamento/ # etapas do acompanhamento (US20)
+├── certidoes/      # certidões: lista, detalhe, envio e renovação
 ├── score/          # calcularScore (função pura)
 ├── ingestao/       # cliente do PNCP, adapter, serviço, rota do job, CLI
-├── infra/          # adaptadores: Firestore, Auth, arquivos, prontidão
-└── seed/           # dados golden para o emulador
+├── infra/          # adaptadores: Firestore, Auth, Supabase Storage, disco local, prontidão
+└── seed/           # dados golden para o emulador e dados de demonstração
 ```
 
 ## Rotas
@@ -25,24 +29,35 @@ server/src/
 | Método | Caminho | Acesso |
 | :--- | :--- | :--- |
 | GET | `/health`, `/healthz`, `/readyz` | público (`/readyz` também consulta o Firestore) |
-| GET, PUT | `/v1/perfil` | autenticado; o primeiro `PUT` cria a empresa, grava os *claims* e responde `201` |
-| GET | `/v1/feed` | autenticado, com empresa; filtros, ordenação e paginação no servidor |
+| GET, PUT | `/v1/perfil` | autenticado; o primeiro `PUT` cria a empresa, grava os *claims* e responde `201`; todo `PUT` recalcula o score da empresa |
+| GET | `/v1/feed` | autenticado, com empresa; filtros, ordenação e paginação no servidor; editais com prazo encerrado ficam de fora |
+| GET | `/v1/editais/{id}` | autenticado, com empresa; detalhe do edital com o score da empresa |
+| POST, GET | `/v1/acompanhamentos` | autenticado, com empresa (`decisor` e `analista`); ver [Acompanhamento](#acompanhamento-de-editais) |
+| PATCH, DELETE | `/v1/acompanhamentos/{id}` | autenticado, só da empresa dona |
 | GET | `/v1/certidoes`, `/v1/certidoes/{id}` | só `decisor` da empresa dona |
+| POST | `/v1/certidoes` | só `decisor`; `multipart/form-data` com arquivo, tipo da certidão e validade; responde `201` |
 | PUT | `/v1/certidoes/{id}/renovacao` | só `decisor`; `multipart/form-data` com arquivo e nova validade |
 | POST | `/jobs/ingestao-pncp` | token do job; rota interna, fora do contrato do front |
 
-As rotas de negócio respondem com e sem o prefixo `/v1`. O OpenAPI também declara `POST /v1/certidoes` e `GET /v1/editais/{id}`, que **ainda não existem no código**.
+As rotas de negócio respondem com e sem o prefixo `/v1`. Todas seguem as mesmas regras de segurança: `401` sem token, `403` para recurso de outra empresa e `404` para id inexistente. O CORS libera `GET`, `PUT`, `POST`, `PATCH`, `DELETE` e `OPTIONS`, só para as origens de `CORS_ORIGENS`.
 
-**Planejado (Checkpoint 3, US20):** as rotas de acompanhamento de editais ainda não existem e não estão no OpenAPI atual.
+## Acompanhamento de Editais
 
-| Método | Caminho | Função |
-| :--- | :--- | :--- |
-| POST | `/v1/acompanhamentos` | começa a acompanhar um edital (etapa inicial: Interessado); repetir a chamada responde `200`, sem duplicar |
-| GET | `/v1/acompanhamentos` | lista da empresa, ordenada pelo prazo mais próximo |
-| PATCH | `/v1/acompanhamentos/{id}` | muda de etapa, uma por vez; transição inválida responde `422`; o Resultado exige "Venceu" ou "Não venceu" e não muda mais |
-| DELETE | `/v1/acompanhamentos/{id}` | deixa de acompanhar, só nas etapas Interessado e Preparando |
+O acompanhamento (US20, Jornada 2) leva um edital do feed pelas etapas **Interessado → Preparando → Enviado → Resultado**.
 
-Valem as mesmas regras de segurança das demais rotas: `401` sem token, `403` para recurso de outra empresa e `404` para id inexistente. Como o CORS hoje só libera `GET`, `PUT`, `POST` e `OPTIONS`, é preciso incluir `PATCH` e `DELETE` em `app.ts`.
+| Ação | Regra |
+| :--- | :--- |
+| Acompanhar (`POST`) | começa em Interessado; acompanhar o mesmo edital de novo responde `200`, sem duplicar |
+| Listar (`GET`) | itens da empresa, ordenados pelo prazo mais próximo; prazo em até 3 dias corridos aparece em destaque |
+| Mudar de etapa (`PATCH`) | avança uma etapa por vez; a única volta permitida é de Preparando para Interessado; transição inválida responde `422` |
+| Resultado | exige "Venceu" ou "Não venceu" e depois não muda mais |
+| Deixar de acompanhar (`DELETE`) | só em Interessado ou Preparando; depois do envio, responde `422` |
+
+Título, órgão, UF e prazo do edital são copiados no momento em que o acompanhamento é criado. A checagem da empresa e da transição acontece dentro de uma gravação atômica no Firestore: de outra empresa é `403` e nada muda.
+
+## Arquivos de Certidão
+
+No envio e na renovação, o arquivo é gravado **antes** do registro, então uma falha no armazenamento não deixa registro sem arquivo no Firestore (no envio, a API responde `502`). A renovação não apaga o arquivo anterior. Em produção os arquivos ficam em um *bucket* privado do **Supabase Storage** (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY` e `SUPABASE_BUCKET`, ADR-0014); a chave de serviço fica só no servidor. Sem `SUPABASE_URL`, como no ambiente local, a API grava em disco (`ARQUIVOS_DIR`) e avisa no log.
 
 ## Validação com Zod
 
@@ -116,7 +131,7 @@ Os testes que sustentam cada controle estão em [Testes](../Testes/estrategia_de
 
 ## Score de Aderência
 
-`calcularScore` é uma função pura: mesmo perfil, edital e data geram sempre a mesma nota (0 a 100). Roda na ingestão; o feed só lê o resultado gravado.
+`calcularScore` é uma função pura: mesmo perfil, edital e data geram sempre a mesma nota (0 a 100). Roda na ingestão e sempre que a empresa salva o perfil (sobre todos os editais com prazo aberto); o feed só lê o resultado gravado.
 
 | Critério | Regra | Pontos |
 | :--- | :--- | :--- |
@@ -130,10 +145,12 @@ A nota é `round(100 × obtidos ÷ base)`, com base 50 (termos + prazo) mais o p
 
 ## Ingestão do PNCP
 
-Acionada pela rota `POST /jobs/ingestao-pncp`, pelo comando `npm run ingest` ou pelo workflow agendado; os três usam o mesmo serviço.
+Acionada pela rota `POST /jobs/ingestao-pncp`, pelo comando `npm run ingest` ou pelo workflow agendado (todo dia às 3h de Brasília); os três usam o mesmo serviço.
 
-1. Consulta o PNCP por modalidade (6, 4, 5 e 8), até 3 páginas de 50, com pausa de 5 s; repete `429` e `5xx` com espera crescente.
+1. Consulta o PNCP **em todo o país**, uma vez por modalidade (6, 4, 5 e 8), até 3 páginas de 50 (`PNCP_MAX_PAGINAS`), com pausa de 5 s; repete `429` e `5xx` com espera crescente. Cada execução grava no máximo 500 editais (`INGEST_MAX_EDITAIS`).
 2. Valida cada contratação com Zod e converte em `Edital`; ignora (e conta) inválidas, encerradas, sem prazo, sem UF ou de modalidade fora do perfil.
 3. Grava os editais (id = número de controle do PNCP, então regravar não duplica).
 4. Calcula o score de cada empresa para cada edital e remove o score dos pares que passaram a ser descartados.
 5. Devolve um resumo. Se uma modalidade falha, as outras seguem; se todas falham, responde `502`.
+
+A busca é nacional para que uma empresa nova, ou uma UF nova no perfil, já encontre editais na base quando o score é recalculado. Existe também uma **busca por perfil**, que consulta só as UFs e modalidades pedidas pelas empresas; ela está implementada e desligada (`INGEST_BUSCA_POR_PERFIL=true` liga).
