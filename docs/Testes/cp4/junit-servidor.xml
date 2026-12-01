@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="307" failures="0" errors="0" time="2.934444817">
+    <testsuite name="tests/contract/openapi-contract.test.ts" timestamp="2026-11-30T20:16:40.198Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="0.02929252">
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Estrutura e rotas do contrato OpenAPI 3.1 (openapi.yaml) &gt; define versão OpenAPI 3.1.0, título da API e servidor local na porta 3333" time="0.002426897">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Estrutura e rotas do contrato OpenAPI 3.1 (openapi.yaml) &gt; documenta as 9 rotas e 13 operações do contrato v0.3 (perfil, feed, edital, certidões, acompanhamentos e saúde)" time="0.001449002">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Estrutura e rotas do contrato OpenAPI 3.1 (openapi.yaml) &gt; mantém os tipos gerados no frontend (schema.d.ts) alinhados às rotas e schemas principais" time="0.000474543">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-SEG-001 a 004, 007 a 009 e 011: barreira de segurança e isolamento no contrato &gt; CT-SEG-001 a 003: apenas /health é público e todas as rotas /v1 exigem Bearer JWT com resposta 401" time="0.001087653">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-SEG-001 a 004, 007 a 009 e 011: barreira de segurança e isolamento no contrato &gt; CT-SEG-004: todas as rotas de negócio sob /v1 (exceto /v1/perfil) declaram resposta 403 (SemEmpresa)" time="0.000257591">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-SEG-001 a 004, 007 a 009 e 011: barreira de segurança e isolamento no contrato &gt; CT-SEG-007 e 008: rotas com identificador de recurso declaram 404 para não revelar dados de outra empresa" time="0.000186027">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-SEG-001 a 004, 007 a 009 e 011: barreira de segurança e isolamento no contrato &gt; CT-SEG-009: nenhuma rota aceita empresaId ou orgId na URL/query e Perfil.empresaId é somente leitura" time="0.000657206">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-SEG-001 a 004, 007 a 009 e 011: barreira de segurança e isolamento no contrato &gt; CT-SEG-011: schema Erro exige codigo fixo e mensagem, rejeitando vazamento de dados pessoais ou internos" time="0.002778099">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-FEED-001, CT-FEED-006 e CT-FEED-009: contrato do feed e análise de valor-limite (EP/BVA) &gt; CT-FEED-001: score aceita valores-limite válidos (0, 1, 75, 99, 100) e rejeita inválidos (-1, 101, decimal)" time="0.002929392">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-FEED-001, CT-FEED-006 e CT-FEED-009: contrato do feed e análise de valor-limite (EP/BVA) &gt; CT-FEED-006: FeedPagina exige totalIngeridos &gt;= 0 nos limites 0, 1 e 2 e rejeita negativo ou ausente" time="0.001045362">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-FEED-001, CT-FEED-006 e CT-FEED-009: contrato do feed e análise de valor-limite (EP/BVA) &gt; CT-FEED-009: paginação valida fronteiras de pagina (0 vs 1) e tamanho (0, 1, 2, 99, 100 vs 101)" time="0.001055529">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-FILT-001 e CT-FILT-007: filtros dinâmicos do feed e validação de parâmetros (EP/BVA) &gt; CT-FILT-001: valorMinimo/valorMaximo aceitam limites &gt;= 0 e min = max, mas rejeitam -0.01, -1 e min &gt; max" time="0.001688631">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-FILT-001 e CT-FILT-007: filtros dinâmicos do feed e validação de parâmetros (EP/BVA) &gt; CT-FILT-007: query do feed rejeita termo com menos de 2 letras, UF inválida, faixa inválida e data corrompida" time="0.001145215">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-CERT-001, CT-CERT-003 e CT-CERT-006: contrato de certidões &gt; CT-CERT-001 e 003: Certidao valida tipos permitidos e status calculado (valida, vence_em_breve, vencida)" time="0.000957673">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="CT-CERT-001, CT-CERT-003 e CT-CERT-006: contrato de certidões &gt; CT-CERT-006: CertidaoEntrada exige dataValidade ISO e CertidaoAtualizacao exige ao menos 1 campo" time="0.001414066">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Contrato de Perfil, Editais, Acompanhamentos, Alertas e Infraestrutura (/health) &gt; Perfil: valida limites de termosChave (2..50 itens), unicidade de UFs e prazoMinimoDiasUteis &gt;= 0" time="0.001732069">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Contrato de Perfil, Editais, Acompanhamentos, Alertas e Infraestrutura (/health) &gt; Editais, Feedback e Acompanhamento: valida detalhe do edital, voto de relevância e etapas com título não vazio" time="0.003608562">
+        </testcase>
+        <testcase classname="tests/contract/openapi-contract.test.ts" name="Contrato de Perfil, Editais, Acompanhamentos, Alertas e Infraestrutura (/health) &gt; Alertas e /health: valida payload de alertas, atualização de lido e resposta de saúde da API" time="0.001608231">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/contract/openapi-rotas.test.ts" timestamp="2026-11-30T20:16:40.203Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.078289588">
+        <testcase classname="tests/contract/openapi-rotas.test.ts" name="contrato × rotas registradas (CT-CONT-ROTAS) &gt; o openapi.yaml declara operações (o parser não pode devolver lista vazia)" time="0.003067886">
+        </testcase>
+        <testcase classname="tests/contract/openapi-rotas.test.ts" name="contrato × rotas registradas (CT-CONT-ROTAS) &gt; toda operação do openapi.yaml tem rota registrada no Fastify" time="0.060147058">
+        </testcase>
+        <testcase classname="tests/contract/openapi-rotas.test.ts" name="contrato × rotas registradas (CT-CONT-ROTAS) &gt; as duas rotas que passaram despercebidas estão cobertas: GET /v1/editais/{editalId} e POST /v1/certidoes" time="0.006721392">
+        </testcase>
+        <testcase classname="tests/contract/openapi-rotas.test.ts" name="contrato × rotas registradas (CT-CONT-ROTAS) &gt; sanidade: o comparador acusa a rota ausente (é isso que teria falhado nas issues #81 e #83)" time="0.006169799">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/acompanhamentos.test.ts" timestamp="2026-11-30T20:16:40.203Z" hostname="vm" tests="37" failures="0" errors="0" skipped="0" time="0.556747832">
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="modelo: transições e faixas &gt; só avança uma etapa; a única volta é preparando → interessado (todas as 16 combinações)" time="0.002469379">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="modelo: transições e faixas &gt; o início do dia é meia-noite de Brasília, e não a de UTC" time="0.000246068">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="modelo: transições e faixas &gt; faixaDe: prazo de hoje em diante é em_prazo; vencido depende da fase" time="0.00016811">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="modelo: transições e faixas &gt; o id é determinístico por empresa × edital, opaco e diferente entre empresas" time="0.001253284">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; 201: cria em interessado com os dados copiados do edital e sem vazar empresaId" time="0.081280338">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; 200: o mesmo edital de novo devolve o existente e não duplica (inclusive se já mudou de etapa)" time="0.019018933">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; duas chamadas ao mesmo tempo criam um só (uma 201 e uma 200)" time="0.016643419">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; empresas diferentes acompanham o mesmo edital cada uma com o seu registro" time="0.014244721">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; o analista também pode acompanhar editais" time="0.008355055">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; 404 para edital inexistente (nada é criado)" time="0.006801828">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; 400 para corpo inválido: sem editalId, vazio, não texto, com &quot;/&quot; ou com campo extra" time="0.014964955">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; 403 quando o corpo traz empresaId de outra empresa" time="0.007041634">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="POST /v1/acompanhamentos &gt; responde também sem o prefixo /v1" time="0.008034486">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="autenticação e autorização &gt; 401 sem token ou com token inválido, em todas as rotas" time="0.011199834">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="autenticação e autorização &gt; 403 EMPRESA_NAO_CONFIGURADA para token sem empresa, em todas as rotas" time="0.013349332">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="autenticação e autorização &gt; 403 para acompanhamento de outra empresa em PATCH e DELETE, sem alterar nem revelar nada" time="0.009573421">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="autenticação e autorização &gt; o GET só devolve os da própria empresa e ignora empresaId na query de outra (403)" time="0.00987502">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; percorre interessado → preparando → enviado → resultado e atualiza atualizadoEm" time="0.017587285">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; permite voltar de preparando para interessado" time="0.008169476">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; 422 REGRA_DE_NEGOCIO em toda transição fora das permitidas, e nada muda" time="0.108504732">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; depois do resultado nada mais muda" time="0.021075089">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; 400 em resultado sem venceu/nao_venceu, resultado inválido e resultado fora da etapa resultado" time="0.012755179">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; 400 em etapa inexistente, ausente ou campo extra; a validação vem antes da regra de transição" time="0.009053007">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="PATCH /v1/acompanhamentos/{id} &gt; 404 para id inexistente" time="0.007039621">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="DELETE /v1/acompanhamentos/{id} &gt; 204 em interessado e em preparando; depois some da lista e dá para acompanhar de novo" time="0.024714125">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="DELETE /v1/acompanhamentos/{id} &gt; 422 em enviado e em resultado, e o acompanhamento continua lá" time="0.02737105">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="DELETE /v1/acompanhamentos/{id} &gt; 404 para id inexistente e para um já removido" time="0.011266009">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; ordena pelo prazo; os encerrados (prazo passado, proposta não enviada) vão para o fim" time="0.009646892">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; o prazo vencido de um edital já enviado não o manda para o fim, e ele não é encerrado" time="0.009983066">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; destaque de 0 a 3 dias de calendário em Brasília (limites 3 e 4, dia 0 e passado)" time="0.008755363">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; a virada do dia usa Brasília: 23:30 em Brasília de quinta ainda é o mesmo dia (02:30Z de sexta)" time="0.00492666">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; filtra por etapa e mantém a ordem" time="0.015899158">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; pagina sem repetir nem pular itens, e o total não muda entre páginas" time="0.007863552">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; pagina por faixas: a página 2 cruza do em_prazo para os encerrados" time="0.005650946">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; usa padrão page=1 e pageSize=20; 400 em valores inválidos" time="0.009449844">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="GET /v1/acompanhamentos: ordem, destaque e paginação &gt; a rota pede ao repositório só a página (offset e limit), nunca a coleção inteira" time="0.004914962">
+        </testcase>
+        <testcase classname="tests/unit/acompanhamentos.test.ts" name="seed &gt; o seed traz 2 acompanhamentos da Empresa A, um em interessado e um em preparando (o de prazo mais curto vem primeiro)" time="0.003776267">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/armazenamento-supabase.test.ts" timestamp="2026-11-30T20:16:40.208Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.026687793">
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; envia o arquivo por POST ao bucket privado, sem sobrescrever, com a chave de serviço" time="0.021719437">
+        </testcase>
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; o bucket padrão é &quot;certidoes&quot;; a chave nova (sb_secret_) vai só em apikey, não como Bearer" time="0.000557692">
+        </testcase>
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; falha do Supabase (4xx e 5xx) vira FalhaNoArmazenamento com o status, sem URL, chave nem corpo na mensagem" time="0.001221841">
+        </testcase>
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; rede fora ou timeout também vira FalhaNoArmazenamento, sem repassar o erro original (traz a URL)" time="0.000392182">
+        </testcase>
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; usa um limite de tempo na chamada" time="0.000274651">
+        </testcase>
+        <testcase classname="tests/unit/armazenamento-supabase.test.ts" name="armazenamentoSupabase &gt; recusa chave que escapa da pasta ou tem caracteres estranhos, sem chamar a rede" time="0.000947546">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/busca-textual.test.ts" timestamp="2026-11-30T20:16:40.212Z" hostname="vm" tests="22" failures="0" errors="0" skipped="0" time="0.013858424">
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;computador&quot; e &quot;computadores&quot;" time="0.002594018">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;licitação&quot; e &quot;licitações&quot;" time="0.00021515">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;material&quot; e &quot;materiais&quot;" time="0.000089376">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;item&quot; e &quot;itens&quot;" time="0.000073512">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;papel&quot; e &quot;papéis&quot;" time="0.000121996">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;notebook&quot; e &quot;notebooks&quot;" time="0.000073021">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;impressora&quot; e &quot;impressoras&quot;" time="0.000068786">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;cidadão&quot; e &quot;cidadãos&quot;" time="0.00007034">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;serviço&quot; e &quot;serviços&quot;" time="0.000077753">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;hospital&quot; e &quot;hospitais&quot;" time="0.000065061">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;vez&quot; e &quot;vezes&quot;" time="0.000061956">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; &quot;pão&quot; e &quot;pães&quot;" time="0.000103134">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="plural e singular caem na mesma forma &gt; computadores × computador agora é frase exata (40 pontos), e licitação × licitações não é mais descartado" time="0.003854645">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="stopwords não casam &gt; &quot;de&quot;, &quot;para&quot; e palavras de 1 ou 2 letras não são palavras úteis" time="0.000347674">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="stopwords não casam &gt; &quot;material de escritório&quot; não casa com um edital de notebooks só por causa do &quot;de&quot;" time="0.000367505">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="stopwords não casam &gt; a frase exata vale 40; as palavras úteis em outra ordem valem 20; nenhuma é descartado" time="0.000357183">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="stopwords não casam &gt; termo-chave só de stopwords não identifica nada (nem frase exata)" time="0.00039486">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="falsos positivos por prefixo &gt; &quot;agua&quot; não casa com &quot;aguardar&quot; e &quot;sala&quot; não casa com &quot;salario&quot;" time="0.000310987">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="falsos positivos por prefixo &gt; o radical legítimo continua casando (prefixo de 4+ letras que cobre 75% da palavra maior)" time="0.000150641">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="filtro q do feed &gt; &quot;material de escritório&quot; acha só o edital certo (o &quot;de&quot; não ajuda ninguém)" time="0.001782518">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="filtro q do feed &gt; stopword sozinha não restringe a busca" time="0.000300974">
+        </testcase>
+        <testcase classname="tests/unit/busca-textual.test.ts" name="filtro q do feed &gt; plural e prefixo: &quot;notebook&quot; e &quot;notebooks&quot; acham o mesmo; &quot;agua&quot; não acha &quot;aguardar&quot;" time="0.000420325">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/certidoes-nova.test.ts" timestamp="2026-11-30T20:16:40.215Z" hostname="vm" tests="21" failures="0" errors="0" skipped="0" time="0.300569283">
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; 201 com a certidão, status calculado, Location e arquivo guardado com a chave certa" time="0.082410795">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; aparece na listagem com status calculado, do jeito que o front espera" time="0.0105196">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; a empresa vem só do token: o registro e a pasta do arquivo são da empresa do decisor" time="0.006167178">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; PDF, JPG e PNG são aceitos e a extensão vem do conteúdo, não do nome que o cliente mandou" time="0.008868767">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; também responde sem o prefixo /v1, como as outras rotas" time="0.009268237">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: envio válido &gt; o nome é aparado e duas certidões do mesmo tipo recebem ids e arquivos diferentes" time="0.008073057">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; sem validade → 400 no campo validade e nada é gravado" time="0.006911409">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; validade no passado, hoje ou em formato errado → 400 (só vale de amanhã em diante, no horário de Brasília)" time="0.010874315">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; sem nome ou nome em branco → 400 no campo nome; nome com mais de 100 caracteres também" time="0.010284897">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; sem arquivo ou arquivo vazio → 400 no campo arquivo" time="0.007153953">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; 5 MB exatos passam; 5 MB + 1 byte → 400 com mensagem de limite e nada é gravado" time="0.03731269">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; extensão trocada: conteúdo que não é PDF, JPG nem PNG é recusado mesmo com nome .pdf" time="0.00788643">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; vários erros juntos vêm todos no mesmo 400" time="0.00525155">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: validação (400 com o campo) &gt; corpo que não é multipart → 400" time="0.005564368">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: acesso e isolamento &gt; sem token → 401; analista → 403 ACESSO_NEGADO; sem empresa → 403; nada é gravado" time="0.005082674">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: acesso e isolamento &gt; empresaId ou orgId de outra empresa no formulário → 403 e nada é gravado; o da própria passa" time="0.008102306">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: acesso e isolamento &gt; isolamento: o decisor da empresa B não vê nem abre a certidão que a A enviou" time="0.007482997">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: acesso e isolamento &gt; a certidão enviada pode ser renovada depois pela própria empresa (anteriores guarda o arquivo antigo)" time="0.007361282">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: falha no armazenamento (Supabase fora do ar) &gt; 502 ERRO_INTERNO, nenhum documento novo no Firestore e nada de detalhe interno na resposta" time="0.021156814">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: falha no armazenamento (Supabase fora do ar) &gt; o log da falha não traz a mensagem do erro, a chave do arquivo nem o nome da certidão" time="0.024913426">
+        </testcase>
+        <testcase classname="tests/unit/certidoes-nova.test.ts" name="POST /v1/certidoes: logs de um envio que deu certo &gt; sem nome de arquivo, nome da certidão, empresa nem chave de armazenamento" time="0.006490589">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/certidoes.test.ts" timestamp="2026-11-30T20:16:40.216Z" hostname="vm" tests="23" failures="0" errors="0" skipped="0" time="0.242595995">
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-003: validade em -2 dia(s) → -2" time="0.002926352">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; hoje: validade em 0 dia(s) → 0" time="0.000228993">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-003: validade em 3 dia(s) → 3" time="0.000254177">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-004: validade em 15 dia(s) → 15" time="0.00013223">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-005: validade em 16 dia(s) → 16" time="0.000104161">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-005: validade em 30 dia(s) → 30" time="0.00008634">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-006: validade em 31 dia(s) → 31" time="0.000078594">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: classificação (CT-CERT-003 a 006) &gt; CT-CERT-010: a virada do dia em Brasília muda o status sem gravar nada" time="0.000179837">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: GET /certidoes &gt; lista com diasRestantes e status, da mais urgente para a menos urgente" time="0.069184597">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: GET /certidoes &gt; serve também em /v1 e só traz as certidões da empresa do token" time="0.005694135">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: GET /certidoes &gt; CT-SEG-005: analista recebe 403 ACESSO_NEGADO" time="0.006008543">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: GET /certidoes &gt; sem token 401; sem claims 403 EMPRESA_NAO_CONFIGURADA; outra empresa na query 403" time="0.006044306">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: GET /certidoes/{id} &gt; devolve a certidão da própria empresa; inexistente 404" time="0.006113577">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; CT-CERT-007: renova com PDF, JPG ou PNG, recalcula o status e mantém o arquivo anterior inativo" time="0.026992437">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; aceita 5 MB exatos e recusa 5 MB + 1 byte, sem alterar a certidão" time="0.027188607">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; recusa arquivo vazio, de outro tipo (mesmo com nome .pdf) ou ausente, indicando o campo" time="0.007734092">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; CT-CERT-007 (validade): passada, hoje, igual ou anterior à atual, ausente ou malformada → 400 no campo validade" time="0.039638088">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; validade um dia depois da atual e futura é aceita" time="0.007678808">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; CT-SEG-008: PUT renovação de certidão de outra empresa → 403 e ela fica inalterada" time="0.004365043">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; CT-SEG-006: analista em PUT renovação → 403 e nada é gravado" time="0.004216966">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; empresaId de outra empresa no corpo → 403; certidão inexistente → 404; sem token → 401; sem multipart → 400" time="0.016299058">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; serve também em /v1" time="0.004517651">
+        </testcase>
+        <testcase classname="tests/unit/certidoes.test.ts" name="Jornada 3: PUT /certidoes/{id}/renovacao &gt; depois de renovar, a lista reflete o novo status e a nova ordem" time="0.004618563">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/cors.test.ts" timestamp="2026-11-30T20:16:40.219Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.135610491">
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; preflight sem token responde 204 com os cabeçalhos certos (nas rotas com e sem /v1)" time="0.072719609">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; o 401 sem token também leva o cabeçalho de CORS (o front consegue ler o erro)" time="0.009723102">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; origem fora da lista não recebe o cabeçalho de permissão" time="0.017391039">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; aceita o site publicado e o canal de preview deste projeto, e recusa outro .web.app" time="0.007313781">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; aceita as origens configuradas (ex.: o domínio do Firebase Hosting)" time="0.007075477">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; preflight de PATCH e DELETE em /v1/acompanhamentos libera os métodos para a origem do Firebase Hosting" time="0.011609781">
+        </testcase>
+        <testcase classname="tests/unit/cors.test.ts" name="CORS &gt; o CORS não abre as rotas: OPTIONS sem os cabeçalhos de preflight não devolve dados e o GET sem token continua 401" time="0.007406465">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/desempenho.test.ts" timestamp="2026-11-30T20:16:40.219Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.137723965">
+        <testcase classname="tests/unit/desempenho.test.ts" name="Desempenho do feed (RNF03) &gt; CT-FILT-009: p95 de GET /feed com o seed fica em no máximo 800 ms (200 amostras)" time="0.135362504">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/edital-detalhe.test.ts" timestamp="2026-11-30T20:16:40.220Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="0.151586345">
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; edital existente: 200 com os dados, a nota e a faixa da empresa, descrição e link do PNCP" time="0.077219021">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; também responde sem o prefixo /v1, como as outras rotas" time="0.009626753">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; id com a barra do PNCP codificada na URL (%2F) chega no mesmo edital" time="0.006613729">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; id do feed (com hífen) e id com a barra decodificada dão a mesma resposta" time="0.006280745">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; edital inexistente: 404 NAO_ENCONTRADO no formato Erro, com requestId" time="0.006962527">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; sem token: 401, e nenhum documento é lido" time="0.009085818">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; token de quem ainda não configurou a empresa: 403 EMPRESA_NAO_CONFIGURADA" time="0.005316851">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; o score de outra empresa nunca aparece: cada empresa vê só a própria nota" time="0.005685628">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; edital que existe mas a empresa não tem score (descartado ou removido): 404, sem vazar o de outra empresa" time="0.005230776">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; score gravado com outra empresa ou outro edital no documento não é usado" time="0.005570686">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; custo: no máximo 2 leituras por abertura (1 edital + 1 score), nunca a coleção" time="0.005237171">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="GET /v1/editais/{editalId} (card #81) &gt; ids que não podem ser de edital respondem 404 sem ler nada" time="0.005946432">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="id e link do edital &gt; idDoDocumento troca / por - e recusa o que não é id" time="0.000298383">
+        </testcase>
+        <testcase classname="tests/unit/edital-detalhe.test.ts" name="id e link do edital &gt; linkDoPncp monta o link do número de controle e omite quando o id não tem esse formato" time="0.000153673">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/erros-log.test.ts" timestamp="2026-11-30T20:16:40.221Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.119563997">
+        <testcase classname="tests/unit/erros-log.test.ts" name="log de erro inesperado (500) &gt; responde 500 genérico e loga tipo, código e pilha, sem a mensagem do erro" time="0.100116654">
+        </testcase>
+        <testcase classname="tests/unit/erros-log.test.ts" name="log de erro inesperado (500) &gt; descreverErro: aceita valor que não é Error e usa status quando não há código" time="0.001042567">
+        </testcase>
+        <testcase classname="tests/unit/erros-log.test.ts" name="erros 4xx do Fastify (413, 415, 429) &gt; saem como VALIDACAO 400, como o contrato documenta (só 400, &quot;sem 413&quot;)" time="0.016053939">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/feed.test.ts" timestamp="2026-11-30T20:16:40.221Z" hostname="vm" tests="25" failures="0" errors="0" skipped="0" time="0.183134934">
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-001: ordem não crescente de score" time="0.033718248">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-003: isolamento — a ordem se inverte entre empresas e D, E e F não aparecem" time="0.007562605">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; cada item traz id, título, órgão, modalidade, prazo, valor, score e faixa" time="0.005569847">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-002: empate de score desempata por prazo, publicação mais recente e id" time="0.005389438">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-009: paginação limitada ao pageSize, sem repetir nem pular" time="0.007025193">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-009: page e pageSize inválidos respondem 400" time="0.012298835">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; motivoVazio: sem_editais, todos_descartados e filtros" time="0.020855791">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; CT-FEED-004: abrir o feed não faz nenhuma requisição externa" time="0.005415033">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 1: GET /feed &gt; exige token e papel válido (401 e 403)" time="0.005571887">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-001: valorMin=50000 só traz editais acima, com score e ordem iguais" time="0.004838004">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-001: limites de valor e min = max" time="0.001656">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-004: filtro não recupera edital descartado (D)" time="0.001271992">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-005: filtros não recalculam o score" time="0.00158387">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-006: palavra-chave sem diferenciar maiúsculas, acentos e plural" time="0.002941414">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; CT-FILT-007: parâmetros inválidos respondem 400 com campo" time="0.003922373">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; filtra por UF, modalidade, município e datas (dia no horário de Brasília)" time="0.002557915">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Jornada 2: filtros &gt; edital sem valor não satisfaz filtro de valor ativo" time="0.005113052">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; prazo de ontem não aparece; prazo de hoje ainda aparece (relógio controlado)" time="0.011188919">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; o limite é o instante, no horário de Brasília: hoje às 09h já passou (são 10h), hoje às 10h01 ainda vale" time="0.004136962">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; o fuso conta: 22h de ontem em Brasília ainda é &quot;hoje&quot; em UTC, e mesmo assim está encerrado" time="0.003873851">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; totalIngeridos e total contam só os editais com prazo aberto" time="0.003883359">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; motivoVazio: base só com editais encerrados é sem_editais, não filtros nem todos_descartados" time="0.004334202">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; motivoVazio: editais abertos que a empresa não tem score continuam todos_descartados" time="0.004498315">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; edital encerrado com score não vaza nem pelos filtros" time="0.010712594">
+        </testcase>
+        <testcase classname="tests/unit/feed.test.ts" name="Card #82, parte 1: feed sem editais encerrados &gt; o relógio vem do app: o mesmo edital some quando o relógio avança" time="0.009932475">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/firestore-ingestao.test.ts" timestamp="2026-11-30T20:16:40.223Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.010372936">
+        <testcase classname="tests/unit/firestore-ingestao.test.ts" name="ingestaoRepoFirestore: leitura do que já existe &gt; lê só os editais pedidos com getAll e devolve o id junto dos dados; quem não existe não aparece" time="0.00426088">
+        </testcase>
+        <testcase classname="tests/unit/firestore-ingestao.test.ts" name="ingestaoRepoFirestore: leitura do que já existe &gt; lê os scores pelo id `empresa_edital`, sem filtrar a coleção" time="0.000876916">
+        </testcase>
+        <testcase classname="tests/unit/firestore-ingestao.test.ts" name="ingestaoRepoFirestore: leitura do que já existe &gt; divide leituras grandes em chamadas de no máximo 400 documentos e sem nada a ler não consulta" time="0.001917848">
+        </testcase>
+        <testcase classname="tests/unit/firestore-ingestao.test.ts" name="ingestaoRepoFirestore: escrita &gt; grava e remove só o que recebe, em lotes de até 400" time="0.001272333">
+        </testcase>
+        <testcase classname="tests/unit/firestore-ingestao.test.ts" name="ingestaoRepoFirestore: escrita &gt; sem nada para gravar não abre lote" time="0.000174991">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ingestao.test.ts" timestamp="2026-11-30T20:16:40.224Z" hostname="vm" tests="48" failures="0" errors="0" skipped="0" time="0.205939798">
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; converte data sem fuso para Brasília (UTC-03:00) e respeita fuso explícito" time="0.002610334">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; o id do edital não tem &quot;/&quot; (vira id de documento e parâmetro de rota)" time="0.000235277">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; normaliza uma contratação completa para o Edital do domínio" time="0.002245301">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; valor 0 (sigiloso) vira null; sem razão social usa o nome da unidade; sem município vira null" time="0.000815038">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; lê o órgão em `razaoSocial` (resposta real do PNCP) e em `razaosocial` (manual)" time="0.000356371">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; mapeia as modalidades suportadas e ignora as demais" time="0.000418832">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="adapter do PNCP &gt; ignora: sem prazo, proposta já encerrada, sem UF e registro inválido" time="0.000421592">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="opções do PNCP pelo ambiente &gt; lê as variáveis, usa o padrão quando faltam e recusa valor inválido" time="0.000975212">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; consulta propostas em aberto por modalidade, pagina até acabar e não repete modalidade vazia (204)" time="0.01651308">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; repete em 503 e 429 e depois segue; não repete em 400 nem 422" time="0.002371879">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; 429: respeita o Retry-After, espera cada vez mais (limite de taxa do PNCP) e segue com o que já coletou se as falhas vierem depois" time="0.001710789">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; uma modalidade que falha não derruba as outras; se todas falham, dá erro" time="0.001253051">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; com filtro dos perfis: uma consulta por modalidade e por UF, com o parâmetro `uf`" time="0.000578898">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; com filtro nacional (ufs nulo): sem o parâmetro `uf`; só as modalidades pedidas (as do padrão do cliente não entram)" time="0.000403636">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; sem filtro, mantém o comportamento de antes (modalidades do padrão, sem `uf`)" time="0.000399507">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; a falha de uma UF indica modalidade e UF e não derruba as outras; se todas as consultas falham, dá erro" time="0.001119276">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="cliente do PNCP &gt; respeita o teto de páginas por modalidade" time="0.000727063">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; grava os editais e calcula o score de cada empresa; ignora e descarta o que não serve" time="0.003870502">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; segunda execução com os mesmos dados não grava nada (só lê)" time="0.002482685">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; edital alterado grava só ele; o score que deixa de servir é removido e o que continua igual não é regravado" time="0.002500017">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; só remove score que existe: descartado que nunca foi gravado não gera exclusão" time="0.001013429">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; score com nota nova é regravado; o que tem a mesma nota e faixa não" time="0.001979401">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; só lê os editais e scores do lote (nunca a coleção inteira) e não repete o mesmo edital" time="0.000736684">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; empresa com perfil inválido é pulada, sem derrubar a ingestão" time="0.001161317">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca só o que os perfis pedem &gt; passa à fonte a união das UFs e das modalidades dos perfis (concorrência vale 4 e 5)" time="0.000944163">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca só o que os perfis pedem &gt; perfil sem UF é nacional: busca o país todo (sem lista de UFs); perfil sem modalidade aceita todas" time="0.000602027">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca só o que os perfis pedem &gt; sem nenhuma empresa com perfil válido não consulta o PNCP nem grava nada" time="0.000740132">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca só o que os perfis pedem &gt; a janela de prazo vem do menor prazo mínimo dos perfis: só sai o que nenhuma empresa aceitaria" time="0.001087637">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca nacional (padrão): sem busca por perfil nem janela de prazo &gt; não manda filtro à fonte: a busca é a nacional, mesmo com perfis que limitam UF e modalidade" time="0.000368278">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca nacional (padrão): sem busca por perfil nem janela de prazo &gt; sem janela: edital que vence antes do prazo mínimo dos perfis também é gravado (o recálculo do perfil o encontra)" time="0.000484275">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca nacional (padrão): sem busca por perfil nem janela de prazo &gt; sem nenhuma empresa ainda, os editais entram na base (a primeira empresa que salvar o perfil já vê o feed)" time="0.00283259">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca nacional (padrão): sem busca por perfil nem janela de prazo &gt; continua comparando antes de gravar: a segunda execução não escreve nada" time="0.001640706">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; busca nacional (padrão): sem busca por perfil nem janela de prazo &gt; INGEST_BUSCA_POR_PERFIL=true liga a busca por perfil; qualquer outro valor mantém a nacional" time="0.000180292">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; teto de editais por execução &gt; respeita o teto: grava no máximo `maxEditais` e informa quantos ficaram de fora" time="0.00094083">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; teto de editais por execução &gt; entre os editais, ficam primeiro os que servem a alguma empresa e depois os mais recentes" time="0.000837671">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; teto de editais por execução &gt; o teto não muda o que já está gravado: segunda rodada com o mesmo teto não grava nada" time="0.000906521">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; teto de editais por execução &gt; o padrão é 500 e `INGEST_MAX_EDITAIS` ajusta; valor inválido é recusado" time="0.00035516">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="serviço de ingestão &gt; teto de editais por execução &gt; sem `maxEditais` na chamada, usa o ambiente" time="0.002194516">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; com o token do job, executa e devolve o resumo" time="0.066141512">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; sem token, com token errado, esquema errado ou token de usuário do Firebase: 401 e nada executa" time="0.007269971">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; sem INGEST_JOB_TOKEN configurado no servidor, nenhum valor passa" time="0.005732749">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; o token do job não abre as rotas de negócio, e a rota não responde a GET" time="0.007965058">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; sem a função de ingestão configurada a rota não existe (mas continua protegida)" time="0.009129246">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; falha na ingestão responde 502 sem expor detalhes" time="0.01128917">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="POST /jobs/ingestao-pncp (token do job) &gt; o log de uma tentativa bloqueada traz só requestId, rota e status (sem o token)" time="0.013775185">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="saúde da API (/healthz e /readyz) &gt; são públicas (sem token) e /readyz fica pronto quando as dependências respondem" time="0.009331194">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="saúde da API (/healthz e /readyz) &gt; /readyz responde 503 quando uma dependência falha, sem detalhes no corpo nem dados" time="0.005574614">
+        </testcase>
+        <testcase classname="tests/unit/ingestao.test.ts" name="saúde da API (/healthz e /readyz) &gt; não abrem rota de negócio: o resto continua exigindo token" time="0.005713166">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/perfil.test.ts" timestamp="2026-11-30T20:16:40.227Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.143350447">
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; exige token (401 NAO_AUTENTICADO)" time="0.079926757">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; GET sem empresa devolve perfil vazio com empresaId nulo" time="0.008876067">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; primeiro PUT cria a empresa, grava claims de decisor e responde 201" time="0.010413472">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; PUT seguinte substitui o perfil e responde 200" time="0.00665372">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; GET devolve só o perfil da própria empresa" time="0.005662008">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; valida os campos (400 VALIDACAO com detalhes)" time="0.006465803">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; rejeita valor máximo menor que o mínimo" time="0.008782248">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; JSON malformado responde 400 VALIDACAO" time="0.004672054">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET/PUT /v1/perfil &gt; rota inexistente responde 404 NAO_ENCONTRADO" time="0.004844451">
+        </testcase>
+        <testcase classname="tests/unit/perfil.test.ts" name="GET /health &gt; não exige token" time="0.004438798">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/prontidao.test.ts" timestamp="2026-11-30T20:16:40.228Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.109031801">
+        <testcase classname="tests/unit/prontidao.test.ts" name="verificarFirestore (base do /readyz) &gt; resolve quando o Firestore responde e lê no máximo 1 documento de `editais`" time="0.004330427">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="verificarFirestore (base do /readyz) &gt; rejeita quando o Firestore falha (ex.: emulador fora do ar)" time="0.00146734">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="verificarFirestore (base do /readyz) &gt; rejeita com &quot;timeout&quot; quando o Firestore não responde em 3 s" time="0.007097788">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="verificarFirestore (base do /readyz) &gt; rejeita sem consultar o Firestore quando a credencial não é válida (iniciarFirebase lança)" time="0.000685701">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="/readyz com o verificarFirestore real &gt; 200 {&quot;status&quot;:&quot;ready&quot;} quando o Firestore responde" time="0.077823523">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="/readyz com o verificarFirestore real &gt; 503 {&quot;status&quot;:&quot;unavailable&quot;} quando o Firestore falha, sem vazar o motivo; /healthz segue 200" time="0.008652878">
+        </testcase>
+        <testcase classname="tests/unit/prontidao.test.ts" name="/readyz com o verificarFirestore real &gt; 503 sem vazar nada quando a credencial é inválida" time="0.007090716">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ramos.test.ts" timestamp="2026-11-30T20:16:40.229Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.01918454">
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; termo só com stopwords não identifica nada: ignora e descarta por termo" time="0.005370854">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; categoria: descarta quando os dois lados informam e diferem; passa se o edital não informa" time="0.00083415">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; prazo: expirado descarta; abaixo do mínimo do perfil descarta; mínimo personalizado vale no lugar do padrão" time="0.000547034">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; pontos de prazo: 10 com 8 dias úteis ou mais, 5 de 4 a 7, 0 abaixo de 4" time="0.000548188">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; modalidade: primeira vale 10, secundária 5, fora da lista descarta" time="0.000872567">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="score.ts: ramos &gt; valor: só máximo ou só mínimo configurado; acima do máximo além de 10% descarta" time="0.000481003">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="consulta.ts: validação cruzada do feed &gt; valorMin maior que valorMax" time="0.005267683">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="consulta.ts: validação cruzada do feed &gt; publicadoDe depois de publicadoAte" time="0.000532392">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="consulta.ts: validação cruzada do feed &gt; prazoDe depois de prazoAte" time="0.000283393">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="consulta.ts: validação cruzada do feed &gt; UF repetida em lista com vírgula é normalizada; UF inválida é recusada" time="0.001129328">
+        </testcase>
+        <testcase classname="tests/unit/ramos.test.ts" name="consulta.ts: validação cruzada do feed &gt; limites: page 0 e pageSize 101 são recusados; padrão é page 1 e pageSize 20" time="0.001379762">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/recalculo.test.ts" timestamp="2026-11-30T20:16:40.230Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.156526018">
+        <testcase classname="tests/unit/recalculo.test.ts" name="recalcularScoresDaEmpresa (US08) &gt; grava o score de um edital que casa com o perfil" time="0.005930908">
+        </testcase>
+        <testcase classname="tests/unit/recalculo.test.ts" name="recalcularScoresDaEmpresa (US08) &gt; registra a remoção de um edital que não casa com o perfil" time="0.001261717">
+        </testcase>
+        <testcase classname="tests/unit/recalculo.test.ts" name="recalcularScoresDaEmpresa (US08) &gt; perfil inválido retorna zeros sem chamar o repo" time="0.001764543">
+        </testcase>
+        <testcase classname="tests/unit/recalculo.test.ts" name="recalcularScoresDaEmpresa (US08) &gt; sem editais abertos, o resultado é zerado" time="0.000342861">
+        </testcase>
+        <testcase classname="tests/unit/recalculo.test.ts" name="PUT /v1/perfil recalcula os scores (US08) &gt; salvar um novo termo faz o edital aparecer no GET /v1/feed seguinte" time="0.144960992">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/score-tabelado.test.ts" timestamp="2026-11-30T20:16:40.230Z" hostname="vm" tests="10" failures="0" errors="0" skipped="0" time="0.005160027">
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 1: edital ideal" time="0.00224832">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 2: valor = R$ 100.000,00 (limite da faixa)" time="0.000196789">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 3: valor = R$ 100.000,01 (limite + R$ 0,01)" time="0.000118697">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 4: valor = R$ 110.000,00 (limite + 10%, tolerância)" time="0.000096571">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 5: valor = R$ 110.000,01 (tolerância + R$ 0,01)" time="0.000126754">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 6: valor = R$ 9.999,99 (mínimo − R$ 0,01)" time="0.000096143">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 7: sem valor estimado" time="0.000086558">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 8: termo só na descrição" time="0.000127787">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 9: UF = SP" time="0.000174911">
+        </testcase>
+        <testcase classname="tests/unit/score-tabelado.test.ts" name="Score: casos tabelados do Caderno &gt; caso 10: sem nenhum termo do perfil" time="0.000189611">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/score.test.ts" timestamp="2026-11-30T20:16:40.231Z" hostname="vm" tests="13" failures="0" errors="0" skipped="0" time="0.015798292">
+        <testcase classname="tests/unit/score.test.ts" name="Score de Aderência: Golden Set (perfil A) &gt; A vale 100 (alta)" time="0.003902319">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Score de Aderência: Golden Set (perfil A) &gt; B vale 65 (média): termo só na descrição, valor 4% acima, 5 dias úteis" time="0.000380681">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Score de Aderência: Golden Set (perfil A) &gt; C vale 75 (média): igual a A, mas no RS" time="0.000348224">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Score de Aderência: Golden Set (perfil A) &gt; D, E e F são descartados por valor, prazo e termo" time="0.000297513">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Isolamento de perfil (CT-FEED-003) &gt; A vale 100 para a A e 75 para a B; C vale 75 para a A e 100 para a B" time="0.000496194">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Regras do score &gt; é determinístico" time="0.000245696">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Regras do score &gt; reescala quando UF, valor e modalidade não são configurados" time="0.000707305">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Regras do score &gt; edital sem valor não é descartado e pontua 0 no critério" time="0.000521851">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Regras do score &gt; prazo já expirado descarta" time="0.000582876">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Regras do score &gt; faixas: 80 ou mais alta, 50 a 79 média, abaixo de 50 baixa" time="0.000493582">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Normalizador e tempo &gt; &quot;NOTEBOOK&quot;, &quot;Notébook&quot; e &quot;notebooks&quot; são iguais" time="0.000192114">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Normalizador e tempo &gt; dias úteis ignoram fim de semana" time="0.000169044">
+        </testcase>
+        <testcase classname="tests/unit/score.test.ts" name="Normalizador e tempo &gt; o dia vem do fuso de Brasília" time="0.000146352">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/seguranca.test.ts" timestamp="2026-11-30T20:16:40.232Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="0.293419791">
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-001: sem token responde 401 em toda rota de negócio, mesmo com corpo inválido" time="0.082999271">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-002: token inválido ou formato errado responde 401" time="0.007179998">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-003: token expirado responde 401 com aviso de sessão expirada" time="0.006108669">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-012: em 100% das rotas de usuário, token forjado ou expirado responde 401 (nada de 403 nem 404 antes do 401)" time="0.021650133">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-013: token válido sem empresa ou papel responde 403 EMPRESA_NAO_CONFIGURADA em toda rota de negócio (o perfil é a exceção: é por ele que a empresa nasce)" time="0.034273783">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-004: token sem empresaId ou sem role responde 403 EMPRESA_NAO_CONFIGURADA" time="0.012599347">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-005: analista em GET /certidoes responde 403 ACESSO_NEGADO; decisor acessa" time="0.007737828">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-005: analista em GET /certidoes/{id} responde 403 ACESSO_NEGADO sem revelar a certidão; o decisor da própria empresa abre" time="0.008850886">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-006: analista em PUT /certidoes/{id}/renovacao responde 403 e nada é gravado" time="0.009617646">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-007: decisor da A em GET /certidoes/{id da B} responde 403 sem revelar a certidão" time="0.011856309">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-008: decisor da A em PUT /certidoes/{id da B}/renovacao responde 403 e a certidão da B fica inalterada" time="0.011742795">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-009: analista da A em GET /perfil?orgId=empresa-B responde 403 (tenant só pelo token)" time="0.005678877">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-009: orgId/empresaId de outra empresa em outras rotas (query ou corpo) também responde 403; o da própria passa" time="0.011926005">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; PUT /perfil de quem ainda não tem empresa aceita o eco do GET (empresaId nulo) e responde 201" time="0.008177334">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; CT-SEG-011: erro só traz codigo, mensagem e requestId; sem dados do recurso ou pessoais, no corpo e no log" time="0.017042579">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; o requestId vem em todo erro (401, 403, 404, 400) e é diferente a cada requisição" time="0.010649654">
+        </testcase>
+        <testcase classname="tests/unit/seguranca.test.ts" name="segurança (CT-SEG) &gt; 100% das rotas (exceto /health, /healthz, /readyz e o preflight OPTIONS do CORS) exigem token" time="0.022286031">
+        </testcase>
+    </testsuite>
+</testsuites>

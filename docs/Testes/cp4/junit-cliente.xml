@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="108" failures="0" errors="0" time="28.32896196">
+    <testsuite name="src/App.test.tsx" timestamp="2026-11-30T20:12:43.732Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.459371354">
+        <testcase classname="src/App.test.tsx" name="App &gt; mostra o nome do produto e o feed na página inicial" time="0.352210407">
+        </testcase>
+        <testcase classname="src/App.test.tsx" name="App &gt; mostra quando a API responde" time="0.100027709">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/estado/EstadoDaConsulta.test.tsx" timestamp="2026-11-30T20:12:43.733Z" hostname="vm" tests="3" failures="0" errors="0" skipped="0" time="0.314610496">
+        <testcase classname="src/components/estado/EstadoDaConsulta.test.tsx" name="EstadoDaConsulta &gt; mostra carregando e depois os dados (sucesso)" time="0.219273267">
+        </testcase>
+        <testcase classname="src/components/estado/EstadoDaConsulta.test.tsx" name="EstadoDaConsulta &gt; mostra o estado vazio quando a lista vem vazia" time="0.018075583">
+        </testcase>
+        <testcase classname="src/components/estado/EstadoDaConsulta.test.tsx" name="EstadoDaConsulta &gt; mostra o erro e consegue tentar de novo" time="0.067391157">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/acesso/acesso.test.tsx" timestamp="2026-11-30T20:12:43.734Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="1.984948064">
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; sem sessão, qualquer página leva ao login, e depois de entrar volta para ela" time="0.652002225">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; login com senha errada mostra o erro e continua na tela de login" time="0.294375912">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; 401 em qualquer chamada encerra a sessão e leva ao login; depois volta para a mesma página" time="0.442157781">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; 403 de acesso negado abre a página Acesso negado" time="0.341984885">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; para o analista, o menu não mostra Certidões" time="0.051295317">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; 403 de empresa não configurada não é falta de permissão: fica na tela com a explicação" time="0.067526192">
+        </testcase>
+        <testcase classname="src/features/acesso/acesso.test.tsx" name="Jornada 4: login e tratamento central de 401 e 403 &gt; sair encerra a sessão e volta ao login" time="0.127627995">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/acesso/saidaPorInatividade.test.tsx" timestamp="2026-11-30T20:12:43.735Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.894496114">
+        <testcase classname="src/features/acesso/saidaPorInatividade.test.tsx" name="US02: saída automática depois de 4 horas sem atividade &gt; 3 h 59 min sem atividade continua logado; com 4 h sai e mostra o aviso" time="0.33798533">
+        </testcase>
+        <testcase classname="src/features/acesso/saidaPorInatividade.test.tsx" name="US02: saída automática depois de 4 horas sem atividade &gt; a aba parada confere o prazo ao voltar a ficar visível" time="0.095560508">
+        </testcase>
+        <testcase classname="src/features/acesso/saidaPorInatividade.test.tsx" name="US02: saída automática depois de 4 horas sem atividade &gt; atividade em outra aba conta para esta" time="0.067294409">
+        </testcase>
+        <testcase classname="src/features/acesso/saidaPorInatividade.test.tsx" name="US02: saída automática depois de 4 horas sem atividade &gt; reabrir o app depois de 4 h parado leva ao login; ao entrar de novo, volta para a página" time="0.385254567">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" timestamp="2026-11-30T20:12:43.736Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="3.798074539">
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; mostra carregando e depois as 4 colunas com os editais acompanhados" time="0.446786059">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; sem nenhum acompanhamento, mostra o estado vazio com o caminho para o feed" time="0.099047414">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; erro ao carregar mostra a mensagem e permite tentar de novo" time="0.18123653">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; acompanhar um edital do feed coloca o cartão em Interessado" time="0.385576241">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; leva o cartão até Resultado pelo teclado, exige Venceu ou Não venceu e trava o cartão; recarregar mantém" time="0.833595779">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; cancelar a escolha do resultado deixa o cartão em Enviado" time="0.370062302">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; só oferece as etapas permitidas: avançar uma por vez e voltar só de Preparando" time="0.305487157">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; se a API recusar a mudança (422), o cartão volta para a coluna anterior e aparece a mensagem" time="0.346575629">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; ao arrastar, só a coluna permitida aceita o cartão; as outras ficam desabilitadas" time="0.356670164">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; ordena pelo prazo, destaca de 0 a 3 dias e manda os encerrados para o fim" time="0.201874814">
+        </testcase>
+        <testcase classname="src/features/acompanhamento/PaginaAcompanhamento.test.tsx" name="Acompanhamento em kanban (US20) &gt; &quot;Deixar de acompanhar&quot; some em Enviado e Resultado e remove o cartão em Interessado" time="0.263512449">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/certidoes/PaginaCertidoes.falha-envio.test.tsx" timestamp="2026-11-30T20:12:43.738Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="1.129660199">
+        <testcase classname="src/features/certidoes/PaginaCertidoes.falha-envio.test.tsx" name="Certidões: falha no envio da renovação &gt; CT-CERT-009: erro 500 no envio mantém o formulário, avisa o erro e deixa a certidão anterior como estava" time="1.004574408">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.falha-envio.test.tsx" name="Certidões: falha no envio da renovação &gt; CT-CERT-008: com todas as certidões em dia (31 dias ou mais), o painel de alertas mostra &quot;Todas as certidões estão em dia&quot;" time="0.117440349">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/certidoes/PaginaCertidoes.fronteiras.test.tsx" timestamp="2026-11-30T20:12:43.738Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.466824835">
+        <testcase classname="src/features/certidoes/PaginaCertidoes.fronteiras.test.tsx" name="Certidões: fronteiras de status no painel (CT-CERT-002) &gt; 16 e 30 dias pedem atenção; 31 dias já está em dia; 15 dias é urgente; ontem é vencida" time="0.458874716">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/certidoes/PaginaCertidoes.nova.test.tsx" timestamp="2026-11-30T20:12:43.738Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="3.287456507">
+        <testcase classname="src/features/certidoes/PaginaCertidoes.nova.test.tsx" name="Certidões: envio de certidão nova (US14) &gt; pelo teclado, envia a certidão e ela aparece na lista com o selo de status, sem recarregar" time="1.115000681">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.nova.test.tsx" name="Certidões: envio de certidão nova (US14) &gt; sem validade, o envio é bloqueado com a mensagem no campo" time="0.487687889">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.nova.test.tsx" name="Certidões: envio de certidão nova (US14) &gt; arquivo acima de 5 MB mostra a mensagem de limite; 5 MB exatos passa" time="0.796257786">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.nova.test.tsx" name="Certidões: envio de certidão nova (US14) &gt; erro da API mantém a lista como estava e deixa tentar de novo" time="0.79688495">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.nova.test.tsx" name="Certidões: envio de certidão nova (US14) &gt; o analista não vê o botão nem a página" time="0.084133469">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/certidoes/PaginaCertidoes.test.tsx" timestamp="2026-11-30T20:12:43.739Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="3.496237318">
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; lista primeiro as certidões em alerta, na ordem de urgência, e depois as em dia" time="0.495846056">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; renova a certidão e a lista se atualiza na hora, já na nova posição" time="0.629462066">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; mostra a lista atualizada antes de o back confirmar a lista de novo" time="0.469887495">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; valida arquivo e validade antes de enviar" time="0.494332656">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; aceita arquivo de 5 MB exatos" time="0.453540822">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; mostra no campo certo o erro de validação que vem do back" time="0.411717366">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; cancelar fecha o formulário sem mudar nada" time="0.426128026">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; para o analista, o tratamento central abre a página Acesso negado" time="0.072000708">
+        </testcase>
+        <testcase classname="src/features/certidoes/PaginaCertidoes.test.tsx" name="Certidões &gt; sem certidões, mostra o estado vazio" time="0.035959254">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/editais/PaginaDetalheEdital.test.tsx" timestamp="2026-11-30T20:12:43.740Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="1.217949376">
+        <testcase classname="src/features/editais/PaginaDetalheEdital.test.tsx" name="Detalhe do edital (US12) &gt; mostra carregando e depois os dados do edital, com o link para o PNCP" time="0.385464114">
+        </testcase>
+        <testcase classname="src/features/editais/PaginaDetalheEdital.test.tsx" name="Detalhe do edital (US12) &gt; edital inexistente mostra a mensagem de não encontrado" time="0.057208038">
+        </testcase>
+        <testcase classname="src/features/editais/PaginaDetalheEdital.test.tsx" name="Detalhe do edital (US12) &gt; falha da API mostra o erro e permite tentar de novo" time="0.125208314">
+        </testcase>
+        <testcase classname="src/features/editais/PaginaDetalheEdital.test.tsx" name="Detalhe do edital (US12) &gt; do feed, um clique abre o detalhe e Voltar mantém os filtros do feed" time="0.476081452">
+        </testcase>
+        <testcase classname="src/features/editais/PaginaDetalheEdital.test.tsx" name="Detalhe do edital (US12) &gt; abre o detalhe pelo teclado a partir do feed" time="0.166254048">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/feed/PaginaFeed.complementos.test.tsx" timestamp="2026-11-30T20:12:43.741Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.756040993">
+        <testcase classname="src/features/feed/PaginaFeed.complementos.test.tsx" name="Feed: complementos de CT-FILT &gt; CT-FILT-002: valorMin de R$ 1 bilhão na URL deixa a lista vazia, explica e oferece limpar" time="0.449346383">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.complementos.test.tsx" name="Feed: complementos de CT-FILT &gt; CT-FILT-003: com vários filtros que zeram a lista, Limpar filtros tira todos e devolve a lista inteira" time="0.299072902">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/feed/PaginaFeed.erro-filtros.test.tsx" timestamp="2026-11-30T20:12:43.741Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.454591599">
+        <testcase classname="src/features/feed/PaginaFeed.erro-filtros.test.tsx" name="Feed: erro durante a pesquisa &gt; CT-FILT-008: a API falha com filtros aplicados; mostra &quot;Tentar novamente&quot; e mantém os filtros" time="0.446295119">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/feed/PaginaFeed.test.tsx" timestamp="2026-11-30T20:12:43.742Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="3.639844695">
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; lista os 10 primeiros editais do mais para o menos aderente, com a faixa visível" time="0.548945298">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; pagina e guarda a página na URL" time="0.39666239">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; adiciona estados como etiquetas e remove uma de cada vez" time="0.587884408">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; filtra por modalidade e volta para a primeira página" time="0.222592385">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; filtra por faixa de valor e avisa quando o mínimo passa do máximo" time="1.112754695">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; reabre o link com os filtros e o painel de mais filtros aberto" time="0.167769382">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; sem resultados com filtro: explica e oferece limpar" time="0.219479505">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; CT-FEED-006: lista vazia por sem_editais mostra a mensagem certa, sem Limpar filtros" time="0.074333481">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; CT-FEED-007: lista vazia por todos_descartados mostra a mensagem certa, sem Limpar filtros" time="0.069311371">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; CT-FEED-005: o carregamento aparece antes da lista e some quando os editais chegam" time="0.064685175">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; mostra as três faixas de aderência do contrato" time="0.098601421">
+        </testcase>
+        <testcase classname="src/features/feed/PaginaFeed.test.tsx" name="Feed &gt; mostra o erro com opção de tentar de novo" time="0.068388744">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/feed/filtros.test.ts" timestamp="2026-11-30T20:12:43.744Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.022452994">
+        <testcase classname="src/features/feed/filtros.test.ts" name="filtros na URL &gt; lê todos os filtros e escreve de volta o mesmo link" time="0.006347407">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="filtros na URL &gt; sem parâmetros, fica sem filtro nenhum" time="0.000885924">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="filtros na URL &gt; aceita estados separados por vírgula, como a API" time="0.000536827">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="filtros na URL &gt; ignora valores inválidos editados no link, sem quebrar a tela" time="0.001399347">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="filtros na URL &gt; troca mínimo e máximo quando vêm invertidos, para a API não responder 400" time="0.00057632">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="consulta para a API &gt; usa os nomes do contrato e converte as janelas em dias de Brasília" time="0.001124373">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="consulta para a API &gt; atravessa a virada do mês e do ano" time="0.001374495">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="etiquetas &gt; cria uma etiqueta por filtro ativo, e cada uma remove só o seu" time="0.001256795">
+        </testcase>
+        <testcase classname="src/features/feed/filtros.test.ts" name="etiquetas &gt; escreve a faixa de valor sem traço" time="0.000651701">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/perfil/PaginaPerfil.test.tsx" timestamp="2026-11-30T20:12:43.745Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="6.073894868">
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; carrega o perfil salvo no formulário" time="0.523397348">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; recusa termo com menos de 2 caracteres e termo repetido" time="0.528621648">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; não envia quando o valor máximo é menor que o mínimo" time="0.295323787">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; salva o perfil e mantém os segmentos, que não aparecem na tela" time="0.710981216">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; mostra no campo o erro de validação devolvido pela API" time="0.146317165">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; erro ao carregar o perfil mostra a mensagem e permite tentar de novo" time="0.105882171">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; empresa nova: do feed vai para o perfil, salva e passa a ver o feed ranqueado" time="0.665959707">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; do feed sem editais para o perfil, leva ao perfil; salvar muda o feed (US08)" time="0.484947051">
+        </testcase>
+        <testcase classname="src/features/perfil/PaginaPerfil.test.tsx" name="Perfil da empresa (BUG-005, US06/US07) &gt; dá para preencher e salvar só pelo teclado, e todo campo tem rótulo" time="2.60485904">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/perfil/api.test.tsx" timestamp="2026-11-30T20:12:43.747Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.135391442">
+        <testcase classname="src/features/perfil/api.test.tsx" name="salvar perfil &gt; no primeiro salvamento (201), renova o token para receber empresa e papel" time="0.119146049">
+        </testcase>
+        <testcase classname="src/features/perfil/api.test.tsx" name="salvar perfil &gt; nos salvamentos seguintes (200), não renova o token" time="0.00901656">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/cache.test.ts" timestamp="2026-11-30T20:12:43.747Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.013173582">
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro 5xx repete até 2 vezes: 0 e 1 tentativas já feitas repetem, 2 não" time="0.002929958">
+        </testcase>
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro de conexão também repete" time="0.000607152">
+        </testcase>
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro 400 nunca repete (repetir não muda nada)" time="0.000443226">
+        </testcase>
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro 401 nunca repete (repetir não muda nada)" time="0.000415492">
+        </testcase>
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro 403 nunca repete (repetir não muda nada)" time="0.000314096">
+        </testcase>
+        <testcase classname="src/lib/cache.test.ts" name="Política de repetição automática (CT-FEED-008) &gt; erro 404 nunca repete (repetir não muda nada)" time="0.000351014">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/configFirebase.test.ts" timestamp="2026-11-30T20:12:43.748Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.013364614">
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; fora do emulador, usa as variáveis informadas" time="0.00304423">
+        </testcase>
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; fora do emulador, recusa quando falta VITE_FIREBASE_API_KEY" time="0.000947606">
+        </testcase>
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; fora do emulador, recusa quando falta VITE_FIREBASE_AUTH_DOMAIN" time="0.000481065">
+        </testcase>
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; fora do emulador, recusa quando falta VITE_FIREBASE_PROJECT_ID" time="0.000461366">
+        </testcase>
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; fora do emulador, lista todas as variáveis que faltam" time="0.000466546">
+        </testcase>
+        <testcase classname="src/lib/configFirebase.test.ts" name="lerConfigFirebase &gt; no emulador, aceita os valores de demonstração" time="0.000397077">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/firebase.test.ts" timestamp="2026-11-30T20:12:43.749Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.051512571">
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; publica o usuário com papel e empresa do token" time="0.024499405">
+        </testcase>
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; se a leitura do token falha, publica sem sessão em vez de deixar a tela carregando" time="0.003704822">
+        </testcase>
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; resposta atrasada não traz de volta a sessão de quem já saiu" time="0.00345648">
+        </testcase>
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; resposta atrasada não sobrescreve a do token mais novo" time="0.004603413">
+        </testcase>
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; falha atrasada não derruba a sessão do token mais novo" time="0.003277621">
+        </testcase>
+        <testcase classname="src/lib/firebase.test.ts" name="sessaoFirebase.observar &gt; depois de parar de ouvir, ignora a resposta pendente" time="0.003656801">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/services/http.test.ts" timestamp="2026-11-30T20:12:43.750Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.1190658">
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; envia o token do usuário no cabeçalho Authorization" time="0.047860003">
+        </testcase>
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; não envia Authorization quando ninguém entrou" time="0.012340598">
+        </testcase>
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; transforma a resposta de erro do contrato em ApiError" time="0.014201016">
+        </testcase>
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; explica o 403 de papel sem permissão e o de empresa não configurada" time="0.012542342">
+        </testcase>
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; usa o status quando o erro vem sem corpo" time="0.012308104">
+        </testcase>
+        <testcase classname="src/services/http.test.ts" name="cliente da API &gt; trata servidor fora do ar como erro de conexão" time="0.012379184">
+        </testcase>
+    </testsuite>
+</testsuites>
