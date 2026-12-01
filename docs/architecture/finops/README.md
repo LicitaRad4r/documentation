@@ -2,7 +2,7 @@
 
 **Responsável:** DevOps  
 **Projeto:** LicitaRadar  
-**Atualizado:** 31/10/2026  
+**Atualizado:** 01/12/2026  
 
 Sem voucher GCP **não há** alertas de orçamento 50/80/100%. A prova para o tutor é o conjunto de prints de cada serviço no **plano gratuito**, sem forma de pagamento cadastrada.
 
@@ -18,6 +18,7 @@ Os arquivos ficam em [`evidencias/`](evidencias/README.md).
 | 2 | Render | Workspace no plano **Free**; sem cartão | `evidencias/02-render-free.png` *(Semana 5)* |
 | 3 | GitHub Actions | Uso dentro da cota gratuita | `evidencias/03-github-actions.png` *(quando o job existir)* |
 | 4 | UptimeRobot | Plano gratuito, sem cartão | `evidencias/04-uptime-robot.png` *(Semana 5)* |
+| 5 | Supabase Storage | Organização no plano **Free**, spend cap ligado e sem faturas; bucket `certidoes` | [`evidencias/05-supabase-free.png`](evidencias/05-supabase-free.png) e [`evidencias/06-supabase-bucket-certidoes.png`](evidencias/06-supabase-bucket-certidoes.png) ✅ |
 
 ## Regras de ouro
 
@@ -35,3 +36,4 @@ Os arquivos ficam em [`evidencias/`](evidencias/README.md).
 | Firebase Spark + print | Feito — ver [`evidencias/01-firebase-spark.png`](evidencias/01-firebase-spark.png) |
 | Render / UptimeRobot | Semana 5 |
 | Job PNCP no Actions | Semana 5 |
+| Supabase Free + bucket `certidoes` | Feito — ver [`evidencias/05-supabase-free.png`](evidencias/05-supabase-free.png) e [`evidencias/06-supabase-bucket-certidoes.png`](evidencias/06-supabase-bucket-certidoes.png) |
