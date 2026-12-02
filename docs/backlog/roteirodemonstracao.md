@@ -23,3 +23,15 @@ Sequência de cada demo, na ordem em que é apresentada. Os usuários de teste e
 6. Isolamento: login como Decisor da Empresa B com quadro e certidões próprios; Analista sem acesso a Certidões.
 7. Alertas: issue aberta automaticamente na falha do job de ingestão (PR #39) e monitor do UptimeRobot em `/readyz` com e-mail de incidente (PR #45, prints em `docs/operacao/` do repositório de código).
 8. Auditoria de Custos: prints em [FinOps › evidências](../architecture/finops/evidencias/README.md) (Firebase Spark, Render Free, GitHub Actions, UptimeRobot) com gasto acumulado de US$ 0, conforme a ADR-0001.
+
+## Demo Day (05/12)
+
+1. Problema e hipótese de valor: PMEs perdem tempo triando editais, perdem prazos e são inabilitadas por certidão vencida; o LicitaRadar junta feed ranqueado, acompanhamento e alerta de certidões numa ferramenta só.
+2. Jornada 1 (Triagem): login como Decisor da Empresa A na URL de produção, ajuste do perfil e feed ranqueado mudando na hora (US08); filtros mantidos ao recarregar e editais com prazo encerrado fora do feed.
+3. Jornada 2 (Acompanhamento): abertura do detalhe de um edital, "Acompanhar" e quadro Interessado → Preparando → Enviado → Resultado, com escolha de Venceu e selos de prazo (US12, US20).
+4. Jornada 3 (Certidões): envio de certidão nova com validade, os quatro status (Em dia, Atenção, Urgente e Vencida) e renovação de uma certidão urgente (US14 a US16).
+5. Segurança: Analista A sem "Certidões" e com "Acesso negado" ao forçar o endereço; Decisor B com quadro e certidões próprios; saída depois de 4 horas sem atividade e regras deny-all do Firestore.
+6. Qualidade: histórias com critérios comprovados por teste, último PR verde no CI (lint, build, testes, Playwright, `npm audit` e Trivy), *smoke test* pós-deploy e p95 do k6 (46 ms na leitura e 37 ms na escrita).
+7. Custo: US$ 0 com Firebase Spark, Render Free, Supabase Free, GitHub Actions e UptimeRobot, sem cartão, com os prints em [FinOps › evidências](../architecture/finops/evidencias/README.md).
+8. Defensibilidade: precisão dos 10 primeiros editais do feed para a Empresa A e a Empresa B e hipótese de custo de mudança (perfil calibrado, histórico de acompanhamento e repositório de certidões).
+9. Contingência: se a produção cair, ambiente local com `docker compose up --build` e seed (mesmas contas e dados); se o PNCP estiver fora, o feed mostra a última ingestão; vídeo gravado de reserva.
