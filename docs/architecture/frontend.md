@@ -7,7 +7,7 @@ SPA em React 19 com Vite e TypeScript, estilizada com Tailwind CSS 4 e component
 ```text
 client/src/
 ├── routes/        # rotas (React Router) e Layout das páginas logadas
-├── features/      # uma pasta por jornada: acesso, feed, certidoes, perfil, editais
+├── features/      # uma pasta por jornada: acesso, feed, editais, acompanhamento, certidoes, perfil
 ├── services/      # chamadas HTTP, uma função por rota da API, tipadas pelo contrato
 ├── components/    # componentes compartilhados (ui/, estado/, Paginacao)
 ├── lib/           # sessão, Firebase, cache (TanStack Query), formatação, datas
@@ -65,20 +65,26 @@ Empresa e papel (`decisor` ou `analista`) vêm dos *claims* do ID token. Depois 
 | Caminho | Tela | Observação |
 | :--- | :--- | :--- |
 | `/login` | `PaginaLogin` | fora do Layout |
-| `/` | `PaginaFeed` | feed ranqueado, com filtros guardados na URL |
-| `/certidoes` | `PaginaCertidoes` | só `decisor`; o menu esconde o item para o `analista` |
+| `/` | `PaginaFeed` | feed ranqueado, com filtros guardados na URL; quando nenhum edital combina com o perfil, oferece "Revisar perfil" |
+| `/editais/:editalId` | `PaginaDetalheEdital` | detalhe do edital com o score, link para o PNCP e o botão "Acompanhar" |
+| `/acompanhamento` | `PaginaAcompanhamento` | quadro com as colunas Interessado, Preparando, Enviado e Resultado; o cartão muda de etapa arrastando ou pelos botões, sai do quadro por "Deixar de acompanhar", e o Resultado pede "Venceu" ou "Não venceu" |
+| `/perfil` | `PaginaPerfil` | perfil da empresa; ao salvar, o feed e o acompanhamento são recarregados com o score novo |
+| `/certidoes` | `PaginaCertidoes` | só `decisor`; lista, envio de certidão nova e renovação; o menu esconde o item para o `analista` |
 | `/acesso-negado` | `PaginaAcessoNegado` | destino do `403 ACESSO_NEGADO` |
 | `*` | `PaginaNaoEncontrada` | |
 
 Tudo dentro do Layout exige sessão: sem login, a pessoa vai para `/login` e volta ao ponto de origem depois de entrar. O cabeçalho mostra a saúde da API (consulta `/health` a cada 60 s).
 
+**Saída por inatividade (US02):** depois de **4 horas** sem atividade (clique, tecla ou rolagem), o hook `useSaidaPorInatividade` encerra a sessão e leva ao login. O último uso fica no `localStorage`, então vale para todas as abas e também para quem reabre o app depois de 4 horas. A conferência roda a cada minuto e de novo quando a aba volta a ficar visível, porque o navegador atrasa os timers de abas paradas.
+
 ## Zod no Frontend
 
-O frontend também usa o Zod, em dois lugares, com um objetivo diferente do backend: **melhorar a experiência**, nunca substituir a validação do servidor.
+O frontend também usa o Zod, em três lugares, com um objetivo diferente do backend: **melhorar a experiência**, nunca substituir a validação do servidor.
 
 | Onde | Arquivo | O que faz |
 | :--- | :--- | :--- |
-| Formulário de renovação de certidão | `features/certidoes/FormularioRenovacao.tsx` | com `zodResolver` do React Hook Form, valida arquivo (um só, não vazio, PDF/JPG/PNG, até 5 MB) e nova validade (depois de hoje e da validade atual) antes de enviar, e mostra a mensagem no campo |
+| Formulários de certidão | `features/certidoes/FormularioNovaCertidao.tsx`, `FormularioRenovacao.tsx` e `arquivoDaCertidao.ts` | com `zodResolver` do React Hook Form, valida o arquivo (um só, não vazio, PDF/JPG/PNG, até 5 MB) e a validade (na renovação, depois de hoje e da validade atual) antes de enviar, e mostra a mensagem no campo |
+| Formulário do perfil | `features/perfil/esquemaDoPerfil.ts` | UFs válidas, até 50 termos-chave, valores não negativos e mínimo ≤ máximo |
 | Filtros do feed na URL | `features/feed/filtros.ts` | lê `?q=…&uf=…&page=…` com um schema que usa `.catch(...)`: valor inválido vira o padrão em vez de quebrar a tela; UFs são normalizadas e faixa de valor invertida tem as pontas trocadas |
 
 As regras do formulário espelham as do servidor (5 MB, tipos aceitos, validade futura). Se o servidor ainda recusar, o erro `400` volta com `detalhes[].campo` e é exibido no mesmo campo. Veja o funcionamento do Zod em [Backend](backend.md#validacao-com-zod).

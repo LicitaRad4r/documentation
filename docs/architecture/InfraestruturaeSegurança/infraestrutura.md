@@ -24,48 +24,86 @@ flowchart LR
 
 `docker compose down` preserva os dados dos emuladores; `docker compose down -v` zera tudo. As variáveis ficam no `.env`, criado a partir do `.env.example` (o projeto Firebase `demo-licitaradar` roda sem GCP real).
 
-As imagens atuais são **de desenvolvimento**: os Dockerfiles de `server/` e `client/` executam `npm run dev`.
+Os Dockerfiles de `server/` e `client/` são **de desenvolvimento** (`npm run dev`). A imagem de produção da API é a `server/Dockerfile.render`: *build* em duas etapas sobre `node:22-bookworm-slim`, executada como usuário `node` com `npm start`.
 
-## Integração Contínua
+## CI/CD
 
-Workflow `.github/workflows/ci.yml`, em todo pull request e em *push* na `main`:
+Todo código entra na `main` por *pull request*. O caminho até a produção é este:
+
+```mermaid
+flowchart LR
+    PR["Pull request"] --> CI["CI<br/>lint, build, testes,<br/>varredura de segurança"]
+    CI --> PREV["Preview do Hosting<br/>canal pr-N, 7 dias"]
+    CI --> REV["Revisão e aprovação"]
+    REV --> MERGE["Merge na main"]
+    MERGE --> CI2["CI na main"]
+    CI2 -- "verde" --> DEP["Deploy<br/>Hosting + regras e<br/>índices do Firestore"]
+    MERGE --> RENDER["Render publica a API<br/>a partir da main"]
+    DEP --> SMOKE["Smoke test<br/>front e API publicados"]
+```
+
+### Integração contínua
+
+Workflow `.github/workflows/ci.yml`, em todo *pull request* e em *push* na `main`. Os *jobs* rodam em paralelo, e qualquer falha deixa o PR vermelho e impede o *merge*.
 
 | Job | O que executa |
 | :--- | :--- |
 | `gitleaks` | varredura de segredos em todo o histórico |
-| `client` | `npm ci`, `lint` (oxlint) e `build` (Node 22) |
-| `server` | `npm ci`, `lint`, `build` e `test:unit` (Node 24) |
+| `client` | `npm ci`, `npm audit` (nível alto, dependências de produção), lint, build e testes unitários |
+| `playwright` | testes das telas no Chromium contra a API simulada |
+| `firestore-rules` | testes de integração contra o emulador, incluindo o `deny-all` das regras |
+| `server` | `npm ci`, `npm audit` (nível alto), lint, build e testes unitários |
 | `compose` | `docker compose config --quiet` com o `.env.example` |
+| `imagem` | *build* da imagem de produção da API e varredura com Trivy (vulnerabilidades altas e críticas) |
 
-O repositório também define `CODEOWNERS` por área (frontend, backend, testes, infra) e um template de pull request. O que falta no CI está em [Testes](../../Testes/estrategia_de_testes.md#pontos-de-atencao).
+O repositório também define `CODEOWNERS` por área (frontend, backend, testes, infra) e um template de *pull request*.
+
+### Deploy
+
+| Workflow | Quando | O que faz |
+| :--- | :--- | :--- |
+| `hosting-preview.yml` | CI verde em um PR | publica o front num canal de *preview* do Firebase Hosting (`pr-N`, expira em 7 dias) |
+| `deploy.yml` | CI verde na `main` | publica o front no Firebase Hosting e as regras e os índices do Firestore, com contas de serviço separadas para cada um |
+| Render (`render.yaml`) | *push* na `main` | reconstrói a imagem da API e publica; o Render confere o `/healthz` antes de trocar a versão |
+| `smoke-test.yml` | fim do `Deploy` (ou à mão) | testa o front e a API publicados, esperando o Render acordar |
+
+O deploy da API no Render ainda não espera o CI: ele começa assim que o *merge* chega na `main`.
 
 ## Ingestão Agendada
 
-`.github/workflows/ingestao-pncp.yml` roda todo dia às 06:00 UTC (03:00 em Brasília) e pode ser disparado à mão (`workflow_dispatch`). A decisão registrada no [ADR-0007](../decisoes_tecnicas.md) em 18/11/2026 é a **Opção A**: o workflow executa o script de coleta diretamente contra o Firestore, sem rota na API e sem `INGEST_JOB_TOKEN` (credenciais do banco em GitHub Secrets). A descrição anterior — `POST {API_BASE_URL}/jobs/ingestao-pncp` com `INGEST_JOB_TOKEN`, condicionado a `ENABLE_PNCP_INGEST=true` — registra o estado do workflow antes dessa decisão e ainda precisa ser ajustada no repositório `LicitaRadar`. O fluxo da ingestão está em [Backend](../backend.md#ingestao-do-pncp).
+`.github/workflows/ingestao-pncp.yml` roda todo dia às 06:00 UTC (03:00 em Brasília) e pode ser disparado à mão (`workflow_dispatch`). Ele chama `POST {API_BASE_URL}/jobs/ingestao-pncp` com o `INGEST_JOB_TOKEN`; só executa se a variável do repositório `ENABLE_PNCP_INGEST` for `true` e exige os *secrets* `API_BASE_URL` e `INGEST_JOB_TOKEN`. Se falhar, abre uma *issue* com o rótulo `ingestao-pncp` atribuída aos responsáveis, e o GitHub avisa por e-mail. O fluxo da ingestão está em [Backend](../backend.md#ingestao-do-pncp).
 
 ## Documentação
 
 O repositório `documentation` publica o site no GitHub Pages (`deploy-pages.yml`: `mkdocs build --strict` e depois o deploy). Como o *build* é estrito, qualquer link ou entrada de menu quebrada impede a publicação.
 
-## Produção (planejada)
-
-Nada abaixo está publicado hoje. É o desenho dos ADRs 0001, 0003, 0004 e 0010, todos **Aceitos** (aprovação do Custo Zero registrada em 18/11/2026, issue [#98](https://github.com/LicitaRad4r/documentation/issues/98)).
+## Produção
 
 ```mermaid
 flowchart LR
     U["Usuário"] --> HOST["Firebase Hosting<br/>(SPA estática)"]
-    HOST -- "REST" --> RENDER["Render Free<br/>(API em contêiner)"]
+    U -- "REST + ID token" --> RENDER["Render Free<br/>(API em contêiner)"]
     RENDER --> FS[("Firestore<br/>(Spark)")]
     RENDER --> AUTH["Firebase Auth"]
-    GHA["GitHub Actions"] -- "deploy hook após CI e aprovação" --> RENDER
-    GHA -- "firebase deploy" --> HOST
+    RENDER --> SUPA[("Supabase Storage<br/>certidões")]
+    UP["UptimeRobot"] -. "GET /readyz a cada 5 min" .-> RENDER
+    GHA["GitHub Actions"] -- "deploy após CI verde" --> HOST
     GHA -- "agenda diária" --> RENDER
 ```
 
-- A API no Render Free **dorme após 15 minutos** sem requisições e leva cerca de 1 minuto para voltar. O ADR-0003 manda o frontend tratar isso com estado de carregamento e nova tentativa na primeira chamada; o job de ingestão, que chama a API, sofre o mesmo atraso.
-- O ADR-0004 prevê um segundo serviço Render e um segundo projeto Firebase para *staging*.
-- O monitoramento previsto no plano Custo Zero é o UptimeRobot consultando `/readyz` a cada 5 minutos, com alerta por e-mail. Falta registrar essa escolha em ADR e conferir com o ADR-0004, que proíbe pings para manter a API acordada.
-- Segredos ficam em GitHub Actions Secrets (CI e deploy) e variáveis do Render (execução).
+| Peça | Serviço | Plano |
+| :--- | :--- | :--- |
+| Frontend | Firebase Hosting | Spark (gratuito) |
+| API | Render, serviço `licitaradar-api` | Free |
+| Dados e identidade | Firestore e Firebase Auth | Spark |
+| Arquivos das certidões | Supabase Storage, *bucket* privado | Free |
+| CI/CD e agenda | GitHub Actions | gratuito |
+| Monitoramento | UptimeRobot | Free |
+
+- A API no Render Free **dorme após 15 minutos** sem requisições e leva cerca de 1 minuto para voltar. O frontend mostra o estado de carregamento enquanto isso, e o *smoke test* e a ingestão esperam a API acordar.
+- **Segredos:** ficam nos *secrets* do GitHub Actions (CI e deploy) e nas variáveis do Render (execução), nunca no repositório. A conta de serviço do Admin SDK que a API usa é diferente das contas de deploy do Hosting e do Firestore.
+- **Monitoramento e alertas:** o UptimeRobot consulta o `/readyz` a cada 5 minutos e manda e-mail quando a API cai. A falha da ingestão abre uma *issue*. O p95 é medido com o teste de carga local `k6/carga.js`. Os detalhes e as evidências estão em [`docs/operacao`](https://github.com/LicitaRad4r/LicitaRadar/tree/main/docs/operacao) do repositório de código.
+- **Logs:** a API escreve logs JSON, que aparecem no painel do Render. O formato está em [Logs de Segurança](logs-seguranca.md).
 
 ## Variáveis de Ambiente da API
 
@@ -81,10 +119,13 @@ flowchart LR
 | `INGEST_PERMITIR_FIXTURES` | permite fixtures fora do emulador | não definida |
 | `INGEST_PERMITIR_ESCRITA_REAL` | permite o `npm run ingest` gravar fora do emulador | não definida |
 | `PNCP_BASE_URL`, `PNCP_DIAS_A_FRENTE`, `PNCP_MAX_PAGINAS`, `PNCP_INTERVALO_MS` | ajustes do cliente do PNCP | API oficial, 30 dias, 3 páginas, 5000 ms |
-| `ARQUIVOS_DIR` | pasta dos arquivos de certidão | `./.arquivos` |
+| `INGEST_MAX_EDITAIS` | teto de editais gravados por execução da ingestão | 500 |
+| `INGEST_BUSCA_POR_PERFIL` | `true` liga a busca por perfil; fora isso, a busca é nacional | não definida |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_BUCKET` | armazenamento das certidões no Supabase Storage; a chave de serviço fica só no Render | não definidas (sem `SUPABASE_URL`, usa o disco) |
+| `ARQUIVOS_DIR` | pasta dos arquivos de certidão quando não há Supabase | `./.arquivos` |
 
 As variáveis do frontend estão em [Frontend](../frontend.md#variaveis-de-ambiente).
 
 ## Custo e Cotas
 
-O projeto tem teto de custo de **US$ 0**: nenhum cartão cadastrado e nenhum upgrade para o plano Blaze. Sem alertas de orçamento, o acompanhamento é por prints dos painéis de cada serviço, em `docs/finops/` (ver [FinOps](../finops/README.md)). As cotas do Firestore estão em [Banco de Dados](../banco-de-dados.md#cotas-do-firestore-plano-spark).
+O projeto tem teto de custo de **US$ 0**: nenhum cartão cadastrado e nenhum upgrade para o plano Blaze. O acompanhamento é feito pelo consumo das cotas gratuitas, com prints dos painéis de cada serviço (ver [FinOps](../finops/README.md)). As cotas do Firestore estão em [Banco de Dados](../banco-de-dados.md#cotas-do-firestore-plano-spark).
